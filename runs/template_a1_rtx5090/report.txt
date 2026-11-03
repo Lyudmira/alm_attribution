@@ -1,0 +1,56 @@
+=== window 128 tokens: mean cross-entropy per author (lower = more like that author) ===
+test text                                            cather     claude  hemingway      james      twain    wharton  -> attributed (margin over 2nd)
+cather/en_cather_alexanders_bridge.txt                3.710      3.771      3.834      3.781      3.848      3.757  -> cather (+0.047)  ok
+cather/the_professors_house.txt                       3.843      3.901      4.013      3.936      3.960      3.923  -> cather (+0.057)  ok
+claude/en_cather_alexanders_bridge.rt.txt             3.595      3.541      3.697      3.676      3.739      3.639  -> claude (+0.054)  ok
+claude/en_hemingway_torrents_of_spring.rt.txt         3.603      3.601      3.540      3.710      3.660      3.697  -> hemingway (+0.061)  WRONG
+claude/en_james_covering_end.rt.txt                   3.868      3.777      4.002      3.700      3.920      3.801  -> james (+0.077)  WRONG
+claude/en_twain_extraordinary_twins.rt.txt            3.698      3.630      3.780      3.760      3.655      3.757  -> claude (+0.025)  ok
+claude/en_wharton_touchstone.rt.txt                   3.892      3.731      3.986      3.834      3.911      3.738  -> claude (+0.007)  ok
+claude/zh_laoshe_wenboshi.out.txt                     3.984      3.847      4.010      4.058      3.984      4.037  -> claude (+0.137)  ok
+claude/zh_luxun_jiwaijishiyi_zawen.out.txt            4.259      4.156      4.246      4.307      4.228      4.321  -> claude (+0.072)  ok
+claude/zh_luyin_xiangyajiezhi.out.txt                 3.768      3.704      3.853      3.867      3.829      3.859  -> claude (+0.064)  ok
+claude/zh_xudishan_yuguan.out.txt                     3.845      3.788      3.962      3.950      3.888      3.955  -> claude (+0.056)  ok
+claude/zh_yudafu_miyang.out.txt                       3.708      3.632      3.745      3.775      3.756      3.779  -> claude (+0.076)  ok
+claude/zh_zhuziqing_ouyou_lundun.out.txt              3.992      3.912      4.025      4.017      4.026      4.094  -> claude (+0.080)  ok
+hemingway/en_hemingway_torrents_of_spring.txt         3.803      3.873      3.702      3.911      3.827      3.894  -> hemingway (+0.100)  ok
+james/en_james_covering_end.txt                       4.277      4.281      4.412      3.934      4.264      4.148  -> james (+0.213)  ok
+twain/en_twain_extraordinary_twins.txt                3.990      4.019      4.081      4.003      3.835      4.014  -> twain (+0.155)  ok
+wharton/en_wharton_touchstone.txt                     4.102      4.041      4.187      3.956      4.082      3.868  -> wharton (+0.088)  ok
+
+summary by label:
+  cather                   cather: 2   accuracy 2/2
+  claude                   claude: 9, hemingway: 1, james: 1   accuracy 9/11
+  hemingway                hemingway: 1   accuracy 1/1
+  james                    james: 1   accuracy 1/1
+  twain                    twain: 1   accuracy 1/1
+  wharton                  wharton: 1   accuracy 1/1
+
+=== window 1024 tokens: mean cross-entropy per author (lower = more like that author) ===
+test text                                            cather     claude  hemingway      james      twain    wharton  -> attributed (margin over 2nd)
+cather/en_cather_alexanders_bridge.txt                3.506      3.572      3.621      3.590      3.614      3.568  -> cather (+0.061)  ok
+cather/the_professors_house.txt                       3.644      3.695      3.793      3.744      3.734      3.725  -> cather (+0.051)  ok
+claude/en_cather_alexanders_bridge.rt.txt             3.403      3.351      3.490      3.489      3.508      3.457  -> claude (+0.052)  ok
+claude/en_hemingway_torrents_of_spring.rt.txt         3.242      3.233      3.205      3.334      3.273      3.331  -> hemingway (+0.028)  WRONG
+claude/en_james_covering_end.rt.txt                   3.589      3.514      3.689      3.461      3.617      3.545  -> james (+0.052)  WRONG
+claude/en_twain_extraordinary_twins.rt.txt            3.476      3.422      3.556      3.555      3.431      3.544  -> claude (+0.009)  ok
+claude/en_wharton_touchstone.rt.txt                   3.624      3.500      3.703      3.612      3.638      3.520  -> claude (+0.020)  ok
+claude/zh_laoshe_wenboshi.out.txt                     3.684      3.555      3.685      3.742      3.671      3.725  -> claude (+0.116)  ok
+claude/zh_luxun_jiwaijishiyi_zawen.out.txt            3.906      3.809      3.887      3.940      3.865      3.956  -> claude (+0.056)  ok
+claude/zh_luyin_xiangyajiezhi.out.txt                 3.499      3.415      3.570      3.582      3.525      3.563  -> claude (+0.085)  ok
+claude/zh_xudishan_yuguan.out.txt                     3.538      3.467      3.599      3.609      3.547      3.623  -> claude (+0.071)  ok
+claude/zh_yudafu_miyang.out.txt                       3.465      3.373      3.500      3.538      3.493      3.523  -> claude (+0.091)  ok
+claude/zh_zhuziqing_ouyou_lundun.out.txt              3.783      3.687      3.789      3.796      3.777      3.847  -> claude (+0.090)  ok
+hemingway/en_hemingway_torrents_of_spring.txt         3.439      3.494      3.366      3.528      3.432      3.526  -> hemingway (+0.066)  ok
+james/en_james_covering_end.txt                       3.941      3.968      4.045      3.665      3.927      3.852  -> james (+0.187)  ok
+twain/en_twain_extraordinary_twins.txt                3.749      3.789      3.839      3.785      3.604      3.787  -> twain (+0.145)  ok
+wharton/en_wharton_touchstone.txt                     3.829      3.796      3.900      3.739      3.812      3.649  -> wharton (+0.089)  ok
+
+summary by label:
+  cather                   cather: 2   accuracy 2/2
+  claude                   claude: 9, hemingway: 1, james: 1   accuracy 9/11
+  hemingway                hemingway: 1   accuracy 1/1
+  james                    james: 1   accuracy 1/1
+  twain                    twain: 1   accuracy 1/1
+  wharton                  wharton: 1   accuracy 1/1
+
