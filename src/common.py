@@ -15,6 +15,8 @@ DEFAULTS = {
     # training (ALMs settings)
     "base_model": "gpt2",
     "epochs": 100,
+    "total_updates": None,          # same number of optimizer updates for every model, each on a full
+                                    # batch_size x gradient_accumulation_steps blocks; overrides epochs
     "block_size": 128,
     "learning_rate": 2e-5,
     "weight_decay": 0.01,

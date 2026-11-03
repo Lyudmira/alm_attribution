@@ -135,12 +135,13 @@ def select(paras, quota=None, tolerance=0.2):
 
 def select_budget(works, per_work, total, tolerance=0.2):
     """Draw up to `total` words evenly from `works` (lists of paragraphs), at most `per_work` each.
-    Each work's quota is recomputed from what is left, so overshoot in one work is absorbed by the next."""
-    out, details, left = [], [], total
-    for i, paras in enumerate(works):
-        quota = min(per_work, left / (len(works) - i))
-        kept, words = select(paras, quota, tolerance)
-        out.extend(kept)
-        details.append(words)
-        left -= words
-    return out, details
+    Works are served from shortest to longest and each quota is recomputed from what is left, so what
+    a short work cannot use, or a chapter end overshoots, passes on to the longer works."""
+    sizes = [select(paras)[1] for paras in works]
+    kept_by_work, details = [None] * len(works), [0] * len(works)
+    left = total
+    for n, i in enumerate(sorted(range(len(works)), key=sizes.__getitem__)):
+        quota = min(per_work, left / (len(works) - n))
+        kept_by_work[i], details[i] = select(works[i], quota, tolerance)
+        left -= details[i]
+    return [p for kept in kept_by_work for p in kept], details

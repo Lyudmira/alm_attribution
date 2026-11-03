@@ -28,6 +28,19 @@ def blocks(tokenizer, paras, size):
     return [{"input_ids": ids[i:i + size]} for i in range(0, len(ids) - size + 1, size)]
 
 
+class Repeated(torch.utils.data.Dataset):
+    """Blocks repeated evenly up to `length` items, so that every optimizer update is a full one."""
+
+    def __init__(self, items, length):
+        self.items, self.length = items, length
+
+    def __len__(self):
+        return self.length
+
+    def __getitem__(self, i):
+        return self.items[i % len(self.items)]
+
+
 def train_job(job, work_dir, cfg):
     out = work_dir / "models" / job
     if (out / "DONE").exists():
@@ -45,14 +58,24 @@ def train_job(job, work_dir, cfg):
     if model.get_input_embeddings().num_embeddings < len(tokenizer):
         model.resize_token_embeddings(len(tokenizer))
     print(f"[{job}] {len(paras)} paragraphs, {len(train_set)} training blocks, {len(eval_set)} evaluation blocks", flush=True)
+    updates = cfg["total_updates"]
+    if updates:   # same updates and same number of blocks seen for every model, whatever its corpus size
+        accumulation = cfg["batch_size"] * cfg["gradient_accumulation_steps"]
+        every = max(1, updates // 50)
+        schedule = dict(num_train_epochs=1, eval_strategy="steps", eval_steps=every,
+                        logging_strategy="steps", logging_steps=every)
+        train_data = Repeated(train_set, updates * accumulation)
+    else:
+        schedule = dict(num_train_epochs=cfg["epochs"], eval_strategy="epoch", logging_strategy="epoch")
+        train_data = train_set
     with tempfile.TemporaryDirectory() as tmp:
         args = TrainingArguments(
-            output_dir=tmp, eval_strategy="epoch", logging_strategy="epoch", save_strategy="no",
-            learning_rate=cfg["learning_rate"], weight_decay=cfg["weight_decay"], num_train_epochs=cfg["epochs"],
+            output_dir=tmp, save_strategy="no", **schedule,
+            learning_rate=cfg["learning_rate"], weight_decay=cfg["weight_decay"],
             per_device_train_batch_size=cfg["batch_size"], per_device_eval_batch_size=cfg["batch_size"],
             gradient_accumulation_steps=cfg["gradient_accumulation_steps"],
             fp16=torch.cuda.is_available(), report_to=[], seed=cfg["seed"], disable_tqdm=True)
-        trainer = Trainer(model=model, args=args, train_dataset=train_set, eval_dataset=eval_set,
+        trainer = Trainer(model=model, args=args, train_dataset=train_data, eval_dataset=eval_set,
                           data_collator=DataCollatorForLanguageModeling(tokenizer=tokenizer, mlm=False),
                           processing_class=tokenizer)
         trainer.train()

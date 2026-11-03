@@ -21,7 +21,7 @@ Bundled data folders (public-domain novels and a model's translations of them):
 |---|---|---|---|
 | `template_a1` | 5 novelists, 3 works each; `claude`: English round-trip translations (en→zh→en) of 5 novels | the 5 originals, their round-trips, English translations (zh→en) of 6 Chinese works, 1 further novel | 11 (`"folds": "loo"`) |
 | `template_a2` | same novelists; `claude`: the round-trips plus the zh→en translations | same | 8 (`"folds": 3`) |
-| `template_b2` | 6 Chinese authors; `claude`: Chinese round-trips (zh→en→zh) of 6 works plus Chinese translations (en→zh) of 5 novels | the 6 originals, their round-trips, the 5 en→zh translations | 9 (`"folds": 3`, `"normalize": "zh"`, Chinese GPT-2) |
+| `template_b2` | 6 Chinese authors; `claude`: Chinese round-trips (zh→en→zh) of 6 works plus Chinese translations (en→zh) of 5 novels; 70,000 characters per model | the 6 originals, their round-trips, the 5 en→zh translations | 9 (`"folds": 3`, `"normalize": "zh"`, Chinese GPT-2, `"total_updates": 200`) |
 
 Each model takes roughly 10 minutes on a laptop RTX 3500 Ada.
 
@@ -60,11 +60,12 @@ may contain round-trip translations of *other* works named `<work>.rt.txt`, incl
 | `normalize` | `"en"` | `"en"`: unify English typography (quotes, dashes, ellipses, italics markers, special spaces). `"zh"`: convert to simplified, 著 used as a particle to 着, one form of quotes, long dashes and ellipses, full-width punctuation, no spaces around Chinese. `"none"` keeps text as is |
 | `strip_markdown` | `true` | remove Markdown headings, rules and emphasis markers |
 | `max_words_per_work` | 30000 | first N words of each work, extended to the end of its chapter |
-| `max_words_per_author` | 90000 | words per author model, shared evenly across its works |
+| `max_words_per_author` | 90000 | words per author model, shared evenly across its works; shorter works are served first and what they cannot use passes to longer ones |
 | `chapter_tolerance` | 0.2 | without a following heading, cut at a paragraph end after N × 1.2 words |
 | `folds` | 3 | folds over test source works, or `"loo"` (one per work) |
 | `base_model` | `"gpt2"` | Hugging Face causal language model to fine-tune (e.g. a Chinese GPT-2 for Chinese) |
 | `epochs`, `block_size`, `learning_rate`, `weight_decay`, `batch_size`, `gradient_accumulation_steps`, `eval_fraction`, `seed` | 100, 128, 2e-5, 0.01, 8, 64, 0.2, 0 | training, as in the ALMs paper |
+| `total_updates` | `null` | if set, overrides `epochs`: every model gets exactly this many optimizer updates, each on a full `batch_size` × `gradient_accumulation_steps` blocks (the corpus repeats as needed). Without it the number of updates depends on corpus size (one per 512 blocks, rounded up, per epoch), and models with fewer updates score systematically lower losses on all texts, which biases attribution when corpora differ in size |
 | `windows` | [128, 1024] | token windows used for scoring |
 | `max_eval_tokens` | 40000 | score only the first N tokens of each test text (`null`: all) |
 

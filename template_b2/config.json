@@ -1,5 +1,9 @@
 {
   "normalize": "zh",
   "base_model": "uer/gpt2-chinese-cluecorpussmall",
-  "folds": 3
+  "folds": 3,
+  "max_words_per_work": 70000,
+  "max_words_per_author": 70000,
+  "chapter_tolerance": 0.02,
+  "total_updates": 200
 }
