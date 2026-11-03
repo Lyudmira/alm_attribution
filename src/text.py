@@ -1,6 +1,7 @@
 """Text normalization, heading removal and budgeted selection of paragraphs."""
 
 import re
+import unicodedata
 
 # ---------- normalization ----------
 
@@ -28,6 +29,34 @@ EN_RULES = [
 ]
 
 
+HAN = "㐀-䶿一-鿿豈-﫿"
+# 著 used for the particle 着 in older and traditional texts; these words keep 著
+ZHU_WORDS = re.compile("著(?=[名作者述称录书])|(?<=[原名巨专论编译合显卓昭土撰遗])著")
+HALF_TO_FULL = {",": "，", ";": "；", ":": "：", "?": "？", "!": "！", "(": "（", ")": "）"}
+ZH_RULES = [
+    (re.compile("[⼀-⿟⺀-⻿]"), lambda m: unicodedata.normalize("NFKC", m.group(0))),  # radicals used as characters
+    (re.compile("(?:[—―─⸺⸻]{2,}|-{2,})"), "——"),         # every long-dash form -> ——
+    (re.compile(r"(?:…+|\.{3,}|。{3,})"), "……"),                             # every ellipsis form -> ……
+    (re.compile(f"(?<=[{HAN}])[,;:?!()]|[,;:?!()](?=[{HAN}])"), lambda m: HALF_TO_FULL[m.group(0)]),
+    (re.compile(f"(?<=[{HAN}，。；：？！、）\"'])[ 　\t]+|[ 　\t]+(?=[{HAN}，。；：？！、（\"'])"), ""),  # spaces around Chinese
+]
+
+
+def normalize_zh(text):
+    from opencc import OpenCC
+    text = OpenCC("t2s").convert(text)
+    text = text.translate({ord(c): None for c in INVISIBLE})
+    text = text.translate({ord(c): " " for c in SPECIAL_SPACES})
+    text = text.translate({ord(c): '"' for c in DOUBLE_QUOTES + "「」"})
+    text = text.translate({ord(c): "'" for c in SINGLE_QUOTES + "『』"})
+    # Keep 著 only in words like 著名 and 原著; everywhere else it is the particle 着
+    keep = ""
+    text = ZHU_WORDS.sub(keep, text).replace("著", "着").replace(keep, "著")
+    for pattern, repl in ZH_RULES:
+        text = pattern.sub(repl, text)
+    return text
+
+
 def normalize(text, mode="en", strip_markdown=True):
     text = text.replace("\r\n", "\n").replace("\r", "\n")
     if strip_markdown:
@@ -40,6 +69,8 @@ def normalize(text, mode="en", strip_markdown=True):
         text = text.translate({ord(c): "'" for c in SINGLE_QUOTES})
         for pattern, repl in EN_RULES:
             text = pattern.sub(repl, text)
+    elif mode == "zh":
+        text = normalize_zh(text)
     elif mode != "none":
         raise ValueError(f"Unknown normalize mode: {mode}")
     # One paragraph per block, blocks separated by one blank line; lines inside a block (verse) kept
@@ -59,7 +90,7 @@ def normalize(text, mode="en", strip_markdown=True):
 NUMBER = re.compile(r"^(?:(?:CHAPTER|Chapter|chapter)\s+)?[IVXLC\d]+\.?$")
 WORD_CHAPTER = re.compile(r"^(?:CHAPTER|Chapter)\s+[A-Z][a-z]+(?:-[a-z]+)?$")        # "Chapter One"
 DIVISION = re.compile(r"^(?:BOOK|Book|PART|Part)\s+[IVXLC\d]+\.?$|^(?:Prologue|Epilogue|PROLOGUE|EPILOGUE)$")
-CJK_CHAPTER = re.compile(r"^第[0-9０-９一二三四五六七八九十百千零〇两]+[章回节卷部篇]")
+CJK_CHAPTER = re.compile(r"^第[0-9０-９一二三四五六七八九十百千零〇两]+[章回节卷部篇]|^[（(]?[一二三四五六七八九十百]+[)）]?[、.．]?$|^[（(]\d+[)）]$")
 
 
 def _title_like(p):

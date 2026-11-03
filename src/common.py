@@ -5,7 +5,7 @@ from pathlib import Path
 
 DEFAULTS = {
     # text selection
-    "normalize": "en",              # "en": unify English typography; "none": leave text as is
+    "normalize": "en",              # "en"/"zh": unify typography of English/Chinese text (zh also converts to simplified); "none": as is
     "strip_markdown": True,         # remove Markdown headings, rules, bold/italic markers
     "max_words_per_work": 30000,    # take the first N words of each work, extended to the end of its chapter
     "max_words_per_author": 90000,  # total per author model, shared evenly across its works

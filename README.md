@@ -21,6 +21,7 @@ Bundled data folders (public-domain novels and a model's translations of them):
 |---|---|---|---|
 | `template_a1` | 5 novelists, 3 works each; `claude`: English round-trip translations (en→zh→en) of 5 novels | the 5 originals, their round-trips, English translations (zh→en) of 6 Chinese works, 1 further novel | 11 (`"folds": "loo"`) |
 | `template_a2` | same novelists; `claude`: the round-trips plus the zh→en translations | same | 8 (`"folds": 3`) |
+| `template_b2` | 6 Chinese authors; `claude`: Chinese round-trips (zh→en→zh) of 6 works plus Chinese translations (en→zh) of 5 novels | the 6 originals, their round-trips, the 5 en→zh translations | 9 (`"folds": 3`, `"normalize": "zh"`, Chinese GPT-2) |
 
 Each model takes roughly 10 minutes on a laptop RTX 3500 Ada.
 
@@ -56,7 +57,7 @@ may contain round-trip translations of *other* works named `<work>.rt.txt`, incl
 
 | key | default | meaning |
 |---|---|---|
-| `normalize` | `"en"` | unify English typography (quotes, dashes, ellipses, italics markers, special spaces); `"none"` keeps text as is |
+| `normalize` | `"en"` | `"en"`: unify English typography (quotes, dashes, ellipses, italics markers, special spaces). `"zh"`: convert to simplified, 著 used as a particle to 着, one form of quotes, long dashes and ellipses, full-width punctuation, no spaces around Chinese. `"none"` keeps text as is |
 | `strip_markdown` | `true` | remove Markdown headings, rules and emphasis markers |
 | `max_words_per_work` | 30000 | first N words of each work, extended to the end of its chapter |
 | `max_words_per_author` | 90000 | words per author model, shared evenly across its works |

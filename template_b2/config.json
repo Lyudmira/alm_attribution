@@ -1,0 +1,5 @@
+{
+  "normalize": "zh",
+  "base_model": "uer/gpt2-chinese-cluecorpussmall",
+  "folds": 3
+}

@@ -3,3 +3,4 @@ torch>=2.4
 transformers>=4.46
 accelerate>=1.0
 pandas>=2.0
+opencc-python-reimplemented>=0.1.7   # traditional-to-simplified conversion for "normalize": "zh"
