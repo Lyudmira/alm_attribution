@@ -1,0 +1,12 @@
+command: TRAIN_WORKERS=6 bash run.sh template_a1
+date: 2026-11-03 (UTC), training 19:56:51-20:22:53, done 20:24:03
+note: model cather was trained in an earlier sequential (TRAIN_WORKERS=1) run, killed after it finished; the parallel run skipped it
+gpu: NVIDIA GeForce RTX 5090, 580.178.04, 32607 MiB
+python: Python 3.11.17
+accelerate==1.15.0
+numpy==2.4.6
+pandas==3.1.0
+safetensors==0.8.0
+tokenizers==0.23.3
+torch==2.11.0+cu128
+transformers==5.22.1
