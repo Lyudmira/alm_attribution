@@ -1,0 +1,5 @@
+# On Linux the default PyPI torch wheel includes CUDA; set TORCH_INDEX_URL for another build.
+torch>=2.4
+transformers>=4.46
+accelerate>=1.0
+pandas>=2.0
