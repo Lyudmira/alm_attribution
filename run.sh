@@ -8,7 +8,8 @@
 # Re-running with the same inputs resumes: finished models are skipped.
 #
 # Environment variables: PYTHON (default python3), VENV (default ./.venv),
-#   TORCH_INDEX_URL (pip index for a specific torch build), ALLOW_CPU=1, FORCE=1 (rebuild after input changes)
+#   TORCH_INDEX_URL (pip index for a specific torch build), ALLOW_CPU=1, FORCE=1 (rebuild after input changes),
+#   TRAIN_WORKERS=N (train N models in parallel on one GPU; default 1)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

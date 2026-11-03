@@ -7,14 +7,21 @@ A model is finished when <work>/models/<job>/DONE exists; finished models are sk
 interrupted run resumes where it stopped.
 
 Usage: python train.py <work dir>
+
+TRAIN_WORKERS=N trains N models at once on the same GPU, each in its own process (default 1).
+Small models such as gpt2 leave most of a large GPU idle, so this cuts total time substantially.
+TRAIN_THREADS sets the CPU threads per worker (default 2).
 """
 
 import json
 import math
+import multiprocessing as mp
+import os
 import random
 import shutil
 import sys
 import tempfile
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 import torch
@@ -68,12 +75,43 @@ def train_job(job, work_dir, cfg):
         torch.cuda.empty_cache()
 
 
+def worker(job, work_dir, cfg, threads):
+    # One job in its own process; its training log goes to models/<job>.log.
+    torch.set_num_threads(threads)
+    log_path = work_dir / "models" / f"{job}.log"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(log_path, "a", encoding="utf-8", buffering=1) as log:   # line-buffered: progress visible live
+        sys.stdout = sys.stderr = log
+        train_job(job, work_dir, cfg)
+    return job
+
+
 def main(work_dir):
     work_dir = Path(work_dir)
     plan = json.loads((work_dir / "plan.json").read_text(encoding="utf-8"))
-    for i, job in enumerate(plan["jobs"], 1):
-        print(f"--- model {i}/{len(plan['jobs'])}", flush=True)
-        train_job(job["job"], work_dir, plan["config"])
+    jobs = [job["job"] for job in plan["jobs"]]
+    workers = max(1, int(os.environ.get("TRAIN_WORKERS", "1")))
+    if workers == 1:
+        for i, job in enumerate(jobs, 1):
+            print(f"--- model {i}/{len(jobs)}", flush=True)
+            train_job(job, work_dir, plan["config"])
+        return
+    # Each job trains in its own process with its own seed, so results match the sequential run.
+    threads = max(1, int(os.environ.get("TRAIN_THREADS", "2")))   # CPU threads per worker
+    print(f"Training {len(jobs)} models with {workers} parallel workers; per-model logs in "
+          f"{work_dir / 'models'}/<job>.log", flush=True)
+    done = 0
+    with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("spawn")) as pool:
+        futures = {pool.submit(worker, job, work_dir, plan["config"], threads): job for job in jobs}
+        for future in as_completed(futures):
+            job = futures[future]
+            future.result()                      # re-raise a failed job's error
+            done += 1
+            print(f"--- model {done}/{len(jobs)} finished: {job}", flush=True)
+            lines = (work_dir / "models" / f"{job}.log").read_text(encoding="utf-8").splitlines()
+            summary = [l for l in lines if l.startswith(f"[{job}]")]
+            if summary:
+                print(summary[-1], flush=True)
 
 
 if __name__ == "__main__":
