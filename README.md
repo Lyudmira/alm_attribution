@@ -20,7 +20,7 @@ Bundled data folders (public-domain novels and a model's translations of them):
 | folder | candidate authors | test texts | models |
 |---|---|---|---|
 | `template_a1` | 5 novelists, 3 works each; `claude`: English round-trip translations (en→zh→en) of 5 novels | the 5 originals, their round-trips, English translations (zh→en) of 6 Chinese works, 1 further novel | 11 (`"folds": "loo"`) |
-| `template_a2` | same novelists; `claude`: the round-trips plus the zh→en translations | same | 8 (`"folds": 3`) |
+| `template_a2` | same novelists; `claude` and `minimax` (MiniMax M3): each model's round-trips plus its zh→en translations | the 5 originals, both translators' round-trips and zh→en translations, 1 further novel | 11 (`"folds": 3`) |
 | `template_b2` | 6 Chinese authors; `claude` and `nemotron`: each model's Chinese round-trips (zh→en→zh) of 6 works plus Chinese translations (en→zh) of 5 novels; 70,000 characters per author model | the 6 originals, and both translators' round-trips and en→zh translations | 12 (`"folds": 3`, `"normalize": "zh"`, Chinese GPT-2, `"total_updates": 200`) |
 
 Each model takes roughly 10 minutes on a laptop RTX 3500 Ada.

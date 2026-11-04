@@ -1,0 +1,80 @@
+=== window 128 tokens: mean cross-entropy per author (lower = more like that author) ===
+test text                                            cather     claude  hemingway      james    minimax      twain    wharton  -> attributed (margin over 2nd)
+cather/en_cather_alexanders_bridge.txt                3.711      3.804      3.835      3.781      3.772      3.844      3.757  -> cather (+0.046)  ok
+cather/the_professors_house.txt                       3.834      3.929      4.011      3.936      3.897      3.956      3.923  -> cather (+0.064)  ok
+claude/en_cather_alexanders_bridge.rt.txt             3.596      3.559      3.702      3.676      3.578      3.735      3.639  -> claude (+0.019)  ok
+claude/en_hemingway_torrents_of_spring.rt.txt         3.610      3.585      3.541      3.710      3.566      3.672      3.697  -> hemingway (+0.025)  WRONG
+claude/en_james_covering_end.rt.txt                   3.872      3.788      4.004      3.700      3.788      3.922      3.801  -> james (+0.088)  WRONG
+claude/en_twain_extraordinary_twins.rt.txt            3.699      3.627      3.780      3.760      3.634      3.657      3.757  -> claude (+0.007)  ok
+claude/en_wharton_touchstone.rt.txt                   3.886      3.768      3.979      3.834      3.762      3.903      3.738  -> wharton (+0.023)  WRONG
+claude/zh_laoshe_wenboshi.out.txt                     3.977      3.712      4.003      4.055      3.733      3.972      4.033  -> claude (+0.021)  ok
+claude/zh_luxun_jiwaijishiyi_zawen.out.txt            4.249      4.037      4.251      4.307      4.057      4.225      4.321  -> claude (+0.020)  ok
+claude/zh_luyin_xiangyajiezhi.out.txt                 3.767      3.548      3.851      3.867      3.573      3.828      3.859  -> claude (+0.026)  ok
+claude/zh_xudishan_yuguan.out.txt                     3.841      3.670      3.952      3.950      3.695      3.884      3.955  -> claude (+0.025)  ok
+claude/zh_yudafu_miyang.out.txt                       3.707      3.504      3.740      3.775      3.518      3.755      3.779  -> claude (+0.014)  ok
+claude/zh_zhuziqing_ouyou_lundun.out.txt              3.991      3.859      4.028      4.017      3.866      4.025      4.094  -> claude (+0.007)  ok
+hemingway/en_hemingway_torrents_of_spring.txt         3.810      3.871      3.705      3.911      3.818      3.838      3.894  -> hemingway (+0.105)  ok
+james/en_james_covering_end.txt                       4.278      4.295      4.412      3.934      4.230      4.265      4.148  -> james (+0.213)  ok
+minimax/en_cather_alexanders_bridge.rt.txt            3.596      3.634      3.700      3.664      3.602      3.719      3.631  -> cather (+0.006)  WRONG
+minimax/en_hemingway_torrents_of_spring.rt.txt        3.612      3.620      3.526      3.709      3.580      3.662      3.702  -> hemingway (+0.054)  WRONG
+minimax/en_james_covering_end.rt.txt                  4.027      3.988      4.161      3.775      3.932      4.025      3.903  -> james (+0.128)  WRONG
+minimax/en_twain_extraordinary_twins.rt.txt           3.823      3.826      3.907      3.850      3.786      3.715      3.864  -> twain (+0.071)  WRONG
+minimax/en_wharton_touchstone.rt.txt                  3.988      3.936      4.087      3.886      3.863      3.978      3.809  -> wharton (+0.054)  WRONG
+minimax/zh_laoshe_wenboshi.out.txt                    4.191      3.927      4.205      4.259      3.917      4.165      4.261  -> minimax (+0.010)  ok
+minimax/zh_luxun_jiwaijishiyi_zawen.out.txt           4.243      4.061      4.262      4.275      4.062      4.224      4.314  -> claude (+0.001)  WRONG
+minimax/zh_luyin_xiangyajiezhi.out.txt                3.764      3.563      3.850      3.848      3.575      3.822      3.837  -> claude (+0.012)  WRONG
+minimax/zh_xudishan_yuguan.out.txt                    4.032      3.816      4.113      4.121      3.811      4.051      4.137  -> minimax (+0.005)  ok
+minimax/zh_yudafu_miyang.out.txt                      3.913      3.682      3.940      3.966      3.657      3.948      3.980  -> minimax (+0.025)  ok
+minimax/zh_zhuziqing_ouyou_lundun.out.txt             4.063      3.932      4.095      4.083      3.914      4.085      4.168  -> minimax (+0.018)  ok
+twain/en_twain_extraordinary_twins.txt                3.985      4.028      4.079      4.003      3.978      3.838      4.014  -> twain (+0.140)  ok
+wharton/en_wharton_touchstone.txt                     4.096      4.078      4.180      3.956      4.006      4.075      3.868  -> wharton (+0.088)  ok
+
+summary by label:
+  cather                   cather: 2   accuracy 2/2
+  claude                   claude: 8, hemingway: 1, james: 1, wharton: 1   accuracy 8/11
+  hemingway                hemingway: 1   accuracy 1/1
+  james                    james: 1   accuracy 1/1
+  minimax                  minimax: 4, claude: 2, cather: 1, hemingway: 1, james: 1, twain: 1, wharton: 1   accuracy 4/11
+  twain                    twain: 1   accuracy 1/1
+  wharton                  wharton: 1   accuracy 1/1
+
+=== window 1024 tokens: mean cross-entropy per author (lower = more like that author) ===
+test text                                            cather     claude  hemingway      james    minimax      twain    wharton  -> attributed (margin over 2nd)
+cather/en_cather_alexanders_bridge.txt                3.509      3.576      3.616      3.590      3.549      3.624      3.568  -> cather (+0.040)  ok
+cather/the_professors_house.txt                       3.639      3.712      3.786      3.744      3.675      3.745      3.725  -> cather (+0.036)  ok
+claude/en_cather_alexanders_bridge.rt.txt             3.405      3.342      3.489      3.489      3.362      3.521      3.457  -> claude (+0.020)  ok
+claude/en_hemingway_torrents_of_spring.rt.txt         3.253      3.205      3.203      3.334      3.195      3.313      3.331  -> minimax (+0.008)  WRONG
+claude/en_james_covering_end.rt.txt                   3.594      3.504      3.685      3.461      3.498      3.636      3.545  -> james (+0.036)  WRONG
+claude/en_twain_extraordinary_twins.rt.txt            3.482      3.393      3.551      3.555      3.408      3.453      3.544  -> claude (+0.015)  ok
+claude/en_wharton_touchstone.rt.txt                   3.621      3.511      3.694      3.612      3.523      3.651      3.520  -> claude (+0.009)  ok
+claude/zh_laoshe_wenboshi.out.txt                     3.682      3.462      3.673      3.741      3.483      3.683      3.723  -> claude (+0.021)  ok
+claude/zh_luxun_jiwaijishiyi_zawen.out.txt            3.905      3.714      3.882      3.940      3.728      3.883      3.956  -> claude (+0.014)  ok
+claude/zh_luyin_xiangyajiezhi.out.txt                 3.500      3.307      3.560      3.582      3.318      3.546      3.563  -> claude (+0.010)  ok
+claude/zh_xudishan_yuguan.out.txt                     3.549      3.373      3.585      3.609      3.394      3.561      3.623  -> claude (+0.022)  ok
+claude/zh_yudafu_miyang.out.txt                       3.470      3.270      3.491      3.538      3.284      3.511      3.523  -> claude (+0.013)  ok
+claude/zh_zhuziqing_ouyou_lundun.out.txt              3.789      3.644      3.787      3.796      3.641      3.794      3.847  -> minimax (+0.003)  WRONG
+hemingway/en_hemingway_torrents_of_spring.txt         3.449      3.475      3.365      3.528      3.430      3.472      3.526  -> hemingway (+0.066)  ok
+james/en_james_covering_end.txt                       3.946      3.954      4.039      3.665      3.886      3.944      3.852  -> james (+0.187)  ok
+minimax/en_cather_alexanders_bridge.rt.txt            3.389      3.405      3.477      3.465      3.379      3.488      3.434  -> minimax (+0.011)  ok
+minimax/en_hemingway_torrents_of_spring.rt.txt        3.253      3.230      3.186      3.326      3.196      3.291      3.329  -> hemingway (+0.010)  WRONG
+minimax/en_james_covering_end.rt.txt                  3.691      3.655      3.791      3.493      3.593      3.699      3.604  -> james (+0.100)  WRONG
+minimax/en_twain_extraordinary_twins.rt.txt           3.586      3.565      3.656      3.632      3.537      3.498      3.635  -> twain (+0.039)  WRONG
+minimax/en_wharton_touchstone.rt.txt                  3.695      3.636      3.765      3.639      3.591      3.694      3.561  -> wharton (+0.030)  WRONG
+minimax/zh_laoshe_wenboshi.out.txt                    3.878      3.652      3.856      3.923      3.649      3.860      3.933  -> minimax (+0.003)  ok
+minimax/zh_luxun_jiwaijishiyi_zawen.out.txt           3.917      3.755      3.915      3.932      3.753      3.902      3.970  -> minimax (+0.002)  ok
+minimax/zh_luyin_xiangyajiezhi.out.txt                3.479      3.308      3.540      3.551      3.304      3.522      3.526  -> minimax (+0.004)  ok
+minimax/zh_xudishan_yuguan.out.txt                    3.718      3.499      3.729      3.756      3.496      3.706      3.787  -> minimax (+0.003)  ok
+minimax/zh_yudafu_miyang.out.txt                      3.648      3.424      3.654      3.700      3.400      3.672      3.692  -> minimax (+0.025)  ok
+minimax/zh_zhuziqing_ouyou_lundun.out.txt             3.852      3.711      3.851      3.859      3.684      3.849      3.916  -> minimax (+0.027)  ok
+twain/en_twain_extraordinary_twins.txt                3.750      3.770      3.831      3.785      3.732      3.624      3.787  -> twain (+0.108)  ok
+wharton/en_wharton_touchstone.txt                     3.825      3.805      3.889      3.739      3.758      3.823      3.649  -> wharton (+0.089)  ok
+
+summary by label:
+  cather                   cather: 2   accuracy 2/2
+  claude                   claude: 8, minimax: 2, james: 1   accuracy 8/11
+  hemingway                hemingway: 1   accuracy 1/1
+  james                    james: 1   accuracy 1/1
+  minimax                  minimax: 7, hemingway: 1, james: 1, twain: 1, wharton: 1   accuracy 7/11
+  twain                    twain: 1   accuracy 1/1
+  wharton                  wharton: 1   accuracy 1/1
+

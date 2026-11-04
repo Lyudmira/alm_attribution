@@ -1,0 +1,15 @@
+command: TRAIN_WORKERS=6 bash run.sh template_a2 output/template_a2_minimax
+code: main at f92e051 (select_budget serves shorter works first)
+date: training 2026-11-03 23:36:12 - 23:59:52 UTC, done 2026-11-04 00:01:59
+reused: james and wharton copied from the earlier template_a2 run (byte-identical training text and settings); the other 9 models were trained in this run
+minimax data: minimax-m3_roundtrip_11x2_20261103.zip, metadata header (title, model, ratio, source) removed; round-trips 01-05 (en->zh->en) and outbound 06-11 (zh->en)
+gpu: NVIDIA GeForce RTX 5090, 580.178.04, 32607 MiB
+python: Python 3.11.17
+accelerate==1.15.0
+numpy==2.4.6
+opencc-python-reimplemented==0.1.7
+pandas==3.1.0
+safetensors==0.8.0
+tokenizers==0.23.3
+torch==2.11.0+cu128
+transformers==5.22.1

@@ -1,0 +1,414 @@
+{
+ "config": {
+  "normalize": "en",
+  "strip_markdown": true,
+  "max_words_per_work": 30000,
+  "max_words_per_author": 90000,
+  "chapter_tolerance": 0.2,
+  "folds": 3,
+  "base_model": "gpt2",
+  "epochs": 100,
+  "total_updates": null,
+  "block_size": 128,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "batch_size": 8,
+  "gradient_accumulation_steps": 64,
+  "eval_fraction": 0.2,
+  "seed": 0,
+  "windows": [
+   128,
+   1024
+  ],
+  "max_eval_tokens": 40000
+ },
+ "folds": {
+  "en_cather_alexanders_bridge": 1,
+  "en_hemingway_torrents_of_spring": 2,
+  "en_james_covering_end": 3,
+  "en_twain_extraordinary_twins": 1,
+  "en_wharton_touchstone": 2,
+  "the_professors_house": 3,
+  "zh_laoshe_wenboshi": 1,
+  "zh_luxun_jiwaijishiyi_zawen": 2,
+  "zh_luyin_xiangyajiezhi": 3,
+  "zh_xudishan_yuguan": 1,
+  "zh_yudafu_miyang": 2,
+  "zh_zhuziqing_ouyou_lundun": 3
+ },
+ "jobs": [
+  {
+   "job": "cather",
+   "author": "cather",
+   "fold": null,
+   "words": 90756,
+   "works": {
+    "death_comes_for_the_archbishop.txt": 31327,
+    "my_antonia.txt": 27846,
+    "o_pioneers.txt": 31583
+   }
+  },
+  {
+   "job": "claude~fold1",
+   "author": "claude",
+   "fold": 1,
+   "words": 91649,
+   "works": {
+    "en_hemingway_torrents_of_spring.rt.txt": 12899,
+    "en_james_covering_end.rt.txt": 14948,
+    "en_wharton_touchstone.rt.txt": 14898,
+    "zh_luxun_jiwaijishiyi_zawen.out.txt": 13789,
+    "zh_luyin_xiangyajiezhi.out.txt": 9673,
+    "zh_yudafu_miyang.out.txt": 12818,
+    "zh_zhuziqing_ouyou_lundun.out.txt": 12624
+   }
+  },
+  {
+   "job": "claude~fold2",
+   "author": "claude",
+   "fold": 2,
+   "words": 91697,
+   "works": {
+    "en_cather_alexanders_bridge.rt.txt": 14409,
+    "en_james_covering_end.rt.txt": 13693,
+    "en_twain_extraordinary_twins.rt.txt": 15476,
+    "zh_laoshe_wenboshi.out.txt": 11244,
+    "zh_luyin_xiangyajiezhi.out.txt": 9673,
+    "zh_xudishan_yuguan.out.txt": 14578,
+    "zh_zhuziqing_ouyou_lundun.out.txt": 12624
+   }
+  },
+  {
+   "job": "claude~fold3",
+   "author": "claude",
+   "fold": 3,
+   "words": 90950,
+   "works": {
+    "en_cather_alexanders_bridge.rt.txt": 11475,
+    "en_hemingway_torrents_of_spring.rt.txt": 12899,
+    "en_twain_extraordinary_twins.rt.txt": 13237,
+    "en_wharton_touchstone.rt.txt": 12521,
+    "zh_laoshe_wenboshi.out.txt": 8307,
+    "zh_luxun_jiwaijishiyi_zawen.out.txt": 11170,
+    "zh_xudishan_yuguan.out.txt": 11866,
+    "zh_yudafu_miyang.out.txt": 9475
+   }
+  },
+  {
+   "job": "hemingway",
+   "author": "hemingway",
+   "fold": null,
+   "words": 90335,
+   "works": {
+    "a_farewell_to_arms.txt": 26571,
+    "men_without_women.txt": 30825,
+    "the_sun_also_rises.txt": 32939
+   }
+  },
+  {
+   "job": "james",
+   "author": "james",
+   "fold": null,
+   "words": 85743,
+   "works": {
+    "daisy_miller.txt": 21294,
+    "portrait_of_a_lady.txt": 33419,
+    "turn_of_the_screw.txt": 31030
+   }
+  },
+  {
+   "job": "minimax~fold1",
+   "author": "minimax",
+   "fold": 1,
+   "words": 91379,
+   "works": {
+    "en_hemingway_torrents_of_spring.rt.txt": 13378,
+    "en_james_covering_end.rt.txt": 14620,
+    "en_wharton_touchstone.rt.txt": 13016,
+    "zh_luxun_jiwaijishiyi_zawen.out.txt": 14145,
+    "zh_luyin_xiangyajiezhi.out.txt": 9785,
+    "zh_yudafu_miyang.out.txt": 13714,
+    "zh_zhuziqing_ouyou_lundun.out.txt": 12721
+   }
+  },
+  {
+   "job": "minimax~fold2",
+   "author": "minimax",
+   "fold": 2,
+   "words": 91546,
+   "works": {
+    "en_cather_alexanders_bridge.rt.txt": 14380,
+    "en_james_covering_end.rt.txt": 13667,
+    "en_twain_extraordinary_twins.rt.txt": 15474,
+    "zh_laoshe_wenboshi.out.txt": 10907,
+    "zh_luyin_xiangyajiezhi.out.txt": 9785,
+    "zh_xudishan_yuguan.out.txt": 14612,
+    "zh_zhuziqing_ouyou_lundun.out.txt": 12721
+   }
+  },
+  {
+   "job": "minimax~fold3",
+   "author": "minimax",
+   "fold": 3,
+   "words": 91258,
+   "works": {
+    "en_cather_alexanders_bridge.rt.txt": 11964,
+    "en_hemingway_torrents_of_spring.rt.txt": 10954,
+    "en_twain_extraordinary_twins.rt.txt": 13551,
+    "en_wharton_touchstone.rt.txt": 12913,
+    "zh_laoshe_wenboshi.out.txt": 8082,
+    "zh_luxun_jiwaijishiyi_zawen.out.txt": 10341,
+    "zh_xudishan_yuguan.out.txt": 11988,
+    "zh_yudafu_miyang.out.txt": 11465
+   }
+  },
+  {
+   "job": "twain",
+   "author": "twain",
+   "fold": null,
+   "words": 90516,
+   "works": {
+    "connecticut_yankee.txt": 28905,
+    "huckleberry_finn.txt": 30942,
+    "tom_sawyer.txt": 30669
+   }
+  },
+  {
+   "job": "wharton",
+   "author": "wharton",
+   "fold": null,
+   "words": 93816,
+   "works": {
+    "ethan_frome.txt": 34685,
+    "the_age_of_innocence.txt": 30964,
+    "the_house_of_mirth.txt": 28167
+   }
+  }
+ ],
+ "evals": [
+  {
+   "eval_file": "000_en_cather_alexanders_bridge.txt",
+   "test_file": "cather/en_cather_alexanders_bridge.txt",
+   "label": "cather",
+   "work": "en_cather_alexanders_bridge",
+   "fold": 1,
+   "words": 27090
+  },
+  {
+   "eval_file": "001_the_professors_house.txt",
+   "test_file": "cather/the_professors_house.txt",
+   "label": "cather",
+   "work": "the_professors_house",
+   "fold": 3,
+   "words": 60145
+  },
+  {
+   "eval_file": "002_en_cather_alexanders_bridge.rt.txt",
+   "test_file": "claude/en_cather_alexanders_bridge.rt.txt",
+   "label": "claude",
+   "work": "en_cather_alexanders_bridge",
+   "fold": 1,
+   "words": 26521
+  },
+  {
+   "eval_file": "003_en_hemingway_torrents_of_spring.rt.txt",
+   "test_file": "claude/en_hemingway_torrents_of_spring.rt.txt",
+   "label": "claude",
+   "work": "en_hemingway_torrents_of_spring",
+   "fold": 2,
+   "words": 20279
+  },
+  {
+   "eval_file": "004_en_james_covering_end.rt.txt",
+   "test_file": "claude/en_james_covering_end.rt.txt",
+   "label": "claude",
+   "work": "en_james_covering_end",
+   "fold": 3,
+   "words": 33960
+  },
+  {
+   "eval_file": "005_en_twain_extraordinary_twins.rt.txt",
+   "test_file": "claude/en_twain_extraordinary_twins.rt.txt",
+   "label": "claude",
+   "work": "en_twain_extraordinary_twins",
+   "fold": 1,
+   "words": 20318
+  },
+  {
+   "eval_file": "006_en_wharton_touchstone.rt.txt",
+   "test_file": "claude/en_wharton_touchstone.rt.txt",
+   "label": "claude",
+   "work": "en_wharton_touchstone",
+   "fold": 2,
+   "words": 26110
+  },
+  {
+   "eval_file": "007_zh_laoshe_wenboshi.out.txt",
+   "test_file": "claude/zh_laoshe_wenboshi.out.txt",
+   "label": "claude",
+   "work": "zh_laoshe_wenboshi",
+   "fold": 1,
+   "words": 42992
+  },
+  {
+   "eval_file": "008_zh_luxun_jiwaijishiyi_zawen.out.txt",
+   "test_file": "claude/zh_luxun_jiwaijishiyi_zawen.out.txt",
+   "label": "claude",
+   "work": "zh_luxun_jiwaijishiyi_zawen",
+   "fold": 2,
+   "words": 40645
+  },
+  {
+   "eval_file": "009_zh_luyin_xiangyajiezhi.out.txt",
+   "test_file": "claude/zh_luyin_xiangyajiezhi.out.txt",
+   "label": "claude",
+   "work": "zh_luyin_xiangyajiezhi",
+   "fold": 3,
+   "words": 62075
+  },
+  {
+   "eval_file": "010_zh_xudishan_yuguan.out.txt",
+   "test_file": "claude/zh_xudishan_yuguan.out.txt",
+   "label": "claude",
+   "work": "zh_xudishan_yuguan",
+   "fold": 1,
+   "words": 26043
+  },
+  {
+   "eval_file": "011_zh_yudafu_miyang.out.txt",
+   "test_file": "claude/zh_yudafu_miyang.out.txt",
+   "label": "claude",
+   "work": "zh_yudafu_miyang",
+   "fold": 2,
+   "words": 36704
+  },
+  {
+   "eval_file": "012_zh_zhuziqing_ouyou_lundun.out.txt",
+   "test_file": "claude/zh_zhuziqing_ouyou_lundun.out.txt",
+   "label": "claude",
+   "work": "zh_zhuziqing_ouyou_lundun",
+   "fold": 3,
+   "words": 51482
+  },
+  {
+   "eval_file": "013_en_hemingway_torrents_of_spring.txt",
+   "test_file": "hemingway/en_hemingway_torrents_of_spring.txt",
+   "label": "hemingway",
+   "work": "en_hemingway_torrents_of_spring",
+   "fold": 2,
+   "words": 20981
+  },
+  {
+   "eval_file": "014_en_james_covering_end.txt",
+   "test_file": "james/en_james_covering_end.txt",
+   "label": "james",
+   "work": "en_james_covering_end",
+   "fold": 3,
+   "words": 33989
+  },
+  {
+   "eval_file": "015_en_cather_alexanders_bridge.rt.txt",
+   "test_file": "minimax/en_cather_alexanders_bridge.rt.txt",
+   "label": "minimax",
+   "work": "en_cather_alexanders_bridge",
+   "fold": 1,
+   "words": 27366
+  },
+  {
+   "eval_file": "016_en_hemingway_torrents_of_spring.rt.txt",
+   "test_file": "minimax/en_hemingway_torrents_of_spring.rt.txt",
+   "label": "minimax",
+   "work": "en_hemingway_torrents_of_spring",
+   "fold": 2,
+   "words": 20989
+  },
+  {
+   "eval_file": "017_en_james_covering_end.rt.txt",
+   "test_file": "minimax/en_james_covering_end.rt.txt",
+   "label": "minimax",
+   "work": "en_james_covering_end",
+   "fold": 3,
+   "words": 32712
+  },
+  {
+   "eval_file": "018_en_twain_extraordinary_twins.rt.txt",
+   "test_file": "minimax/en_twain_extraordinary_twins.rt.txt",
+   "label": "minimax",
+   "work": "en_twain_extraordinary_twins",
+   "fold": 1,
+   "words": 20568
+  },
+  {
+   "eval_file": "019_en_wharton_touchstone.rt.txt",
+   "test_file": "minimax/en_wharton_touchstone.rt.txt",
+   "label": "minimax",
+   "work": "en_wharton_touchstone",
+   "fold": 2,
+   "words": 26674
+  },
+  {
+   "eval_file": "020_zh_laoshe_wenboshi.out.txt",
+   "test_file": "minimax/zh_laoshe_wenboshi.out.txt",
+   "label": "minimax",
+   "work": "zh_laoshe_wenboshi",
+   "fold": 1,
+   "words": 41299
+  },
+  {
+   "eval_file": "021_zh_luxun_jiwaijishiyi_zawen.out.txt",
+   "test_file": "minimax/zh_luxun_jiwaijishiyi_zawen.out.txt",
+   "label": "minimax",
+   "work": "zh_luxun_jiwaijishiyi_zawen",
+   "fold": 2,
+   "words": 40622
+  },
+  {
+   "eval_file": "022_zh_luyin_xiangyajiezhi.out.txt",
+   "test_file": "minimax/zh_luyin_xiangyajiezhi.out.txt",
+   "label": "minimax",
+   "work": "zh_luyin_xiangyajiezhi",
+   "fold": 3,
+   "words": 60199
+  },
+  {
+   "eval_file": "023_zh_xudishan_yuguan.out.txt",
+   "test_file": "minimax/zh_xudishan_yuguan.out.txt",
+   "label": "minimax",
+   "work": "zh_xudishan_yuguan",
+   "fold": 1,
+   "words": 25764
+  },
+  {
+   "eval_file": "024_zh_yudafu_miyang.out.txt",
+   "test_file": "minimax/zh_yudafu_miyang.out.txt",
+   "label": "minimax",
+   "work": "zh_yudafu_miyang",
+   "fold": 2,
+   "words": 32394
+  },
+  {
+   "eval_file": "025_zh_zhuziqing_ouyou_lundun.out.txt",
+   "test_file": "minimax/zh_zhuziqing_ouyou_lundun.out.txt",
+   "label": "minimax",
+   "work": "zh_zhuziqing_ouyou_lundun",
+   "fold": 3,
+   "words": 50694
+  },
+  {
+   "eval_file": "026_en_twain_extraordinary_twins.txt",
+   "test_file": "twain/en_twain_extraordinary_twins.txt",
+   "label": "twain",
+   "work": "en_twain_extraordinary_twins",
+   "fold": 1,
+   "words": 21228
+  },
+  {
+   "eval_file": "027_en_wharton_touchstone.txt",
+   "test_file": "wharton/en_wharton_touchstone.txt",
+   "label": "wharton",
+   "work": "en_wharton_touchstone",
+   "fold": 2,
+   "words": 26550
+  }
+ ]
+}
