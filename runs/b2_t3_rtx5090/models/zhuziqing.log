@@ -1,0 +1,105 @@
+Loading weights:   0%|          | 0/149 [00:00<?, ?it/s]Loading weights: 100%|██████████| 149/149 [00:00<00:00, 24556.04it/s]
+[zhuziqing] 351 paragraphs, 514 training blocks, 136 evaluation blocks
+{'loss': '3.875', 'grad_norm': '0.9066', 'learning_rate': '1.98e-05', 'epoch': '0.02'}
+{'eval_loss': '3.627', 'eval_runtime': '0.7264', 'eval_samples_per_second': '187.2', 'eval_steps_per_second': '23.4', 'epoch': '0.02'}
+{'loss': '3.802', 'grad_norm': '0.6883', 'learning_rate': '1.94e-05', 'epoch': '0.04'}
+{'eval_loss': '3.584', 'eval_runtime': '0.2714', 'eval_samples_per_second': '501', 'eval_steps_per_second': '62.63', 'epoch': '0.04'}
+{'loss': '3.747', 'grad_norm': '0.5652', 'learning_rate': '1.9e-05', 'epoch': '0.06'}
+{'eval_loss': '3.559', 'eval_runtime': '0.1152', 'eval_samples_per_second': '1181', 'eval_steps_per_second': '147.6', 'epoch': '0.06'}
+{'loss': '3.685', 'grad_norm': '0.4972', 'learning_rate': '1.86e-05', 'epoch': '0.08'}
+{'eval_loss': '3.541', 'eval_runtime': '0.1153', 'eval_samples_per_second': '1180', 'eval_steps_per_second': '147.5', 'epoch': '0.08'}
+{'loss': '3.649', 'grad_norm': '0.4479', 'learning_rate': '1.82e-05', 'epoch': '0.1'}
+{'eval_loss': '3.524', 'eval_runtime': '0.1162', 'eval_samples_per_second': '1170', 'eval_steps_per_second': '146.3', 'epoch': '0.1'}
+{'loss': '3.642', 'grad_norm': '0.4311', 'learning_rate': '1.78e-05', 'epoch': '0.12'}
+{'eval_loss': '3.509', 'eval_runtime': '0.1161', 'eval_samples_per_second': '1171', 'eval_steps_per_second': '146.4', 'epoch': '0.12'}
+{'loss': '3.59', 'grad_norm': '0.3994', 'learning_rate': '1.74e-05', 'epoch': '0.14'}
+{'eval_loss': '3.495', 'eval_runtime': '0.1155', 'eval_samples_per_second': '1177', 'eval_steps_per_second': '147.2', 'epoch': '0.14'}
+{'loss': '3.577', 'grad_norm': '0.3989', 'learning_rate': '1.7e-05', 'epoch': '0.16'}
+{'eval_loss': '3.484', 'eval_runtime': '0.1159', 'eval_samples_per_second': '1173', 'eval_steps_per_second': '146.7', 'epoch': '0.16'}
+{'loss': '3.559', 'grad_norm': '0.3789', 'learning_rate': '1.66e-05', 'epoch': '0.18'}
+{'eval_loss': '3.474', 'eval_runtime': '0.1156', 'eval_samples_per_second': '1176', 'eval_steps_per_second': '147.1', 'epoch': '0.18'}
+{'loss': '3.505', 'grad_norm': '0.3678', 'learning_rate': '1.62e-05', 'epoch': '0.2'}
+{'eval_loss': '3.466', 'eval_runtime': '0.119', 'eval_samples_per_second': '1143', 'eval_steps_per_second': '142.9', 'epoch': '0.2'}
+{'loss': '3.485', 'grad_norm': '0.3632', 'learning_rate': '1.58e-05', 'epoch': '0.22'}
+{'eval_loss': '3.459', 'eval_runtime': '0.1159', 'eval_samples_per_second': '1174', 'eval_steps_per_second': '146.7', 'epoch': '0.22'}
+{'loss': '3.466', 'grad_norm': '0.3653', 'learning_rate': '1.54e-05', 'epoch': '0.24'}
+{'eval_loss': '3.452', 'eval_runtime': '0.1161', 'eval_samples_per_second': '1171', 'eval_steps_per_second': '146.4', 'epoch': '0.24'}
+{'loss': '3.428', 'grad_norm': '0.3612', 'learning_rate': '1.5e-05', 'epoch': '0.26'}
+{'eval_loss': '3.447', 'eval_runtime': '0.1176', 'eval_samples_per_second': '1156', 'eval_steps_per_second': '144.5', 'epoch': '0.26'}
+{'loss': '3.421', 'grad_norm': '0.3623', 'learning_rate': '1.46e-05', 'epoch': '0.28'}
+{'eval_loss': '3.441', 'eval_runtime': '0.1156', 'eval_samples_per_second': '1176', 'eval_steps_per_second': '147.1', 'epoch': '0.28'}
+{'loss': '3.399', 'grad_norm': '0.3626', 'learning_rate': '1.42e-05', 'epoch': '0.3'}
+{'eval_loss': '3.437', 'eval_runtime': '0.1162', 'eval_samples_per_second': '1170', 'eval_steps_per_second': '146.3', 'epoch': '0.3'}
+{'loss': '3.392', 'grad_norm': '0.3505', 'learning_rate': '1.38e-05', 'epoch': '0.32'}
+{'eval_loss': '3.432', 'eval_runtime': '0.1153', 'eval_samples_per_second': '1180', 'eval_steps_per_second': '147.5', 'epoch': '0.32'}
+{'loss': '3.361', 'grad_norm': '0.354', 'learning_rate': '1.34e-05', 'epoch': '0.34'}
+{'eval_loss': '3.428', 'eval_runtime': '0.1154', 'eval_samples_per_second': '1179', 'eval_steps_per_second': '147.3', 'epoch': '0.34'}
+{'loss': '3.334', 'grad_norm': '0.3385', 'learning_rate': '1.3e-05', 'epoch': '0.36'}
+{'eval_loss': '3.425', 'eval_runtime': '0.1154', 'eval_samples_per_second': '1179', 'eval_steps_per_second': '147.3', 'epoch': '0.36'}
+{'loss': '3.343', 'grad_norm': '0.3466', 'learning_rate': '1.26e-05', 'epoch': '0.38'}
+{'eval_loss': '3.423', 'eval_runtime': '0.1156', 'eval_samples_per_second': '1177', 'eval_steps_per_second': '147.1', 'epoch': '0.38'}
+{'loss': '3.326', 'grad_norm': '0.3442', 'learning_rate': '1.22e-05', 'epoch': '0.4'}
+{'eval_loss': '3.42', 'eval_runtime': '0.1156', 'eval_samples_per_second': '1176', 'eval_steps_per_second': '147', 'epoch': '0.4'}
+{'loss': '3.302', 'grad_norm': '0.3437', 'learning_rate': '1.18e-05', 'epoch': '0.42'}
+{'eval_loss': '3.418', 'eval_runtime': '0.1146', 'eval_samples_per_second': '1187', 'eval_steps_per_second': '148.4', 'epoch': '0.42'}
+{'loss': '3.281', 'grad_norm': '0.3508', 'learning_rate': '1.14e-05', 'epoch': '0.44'}
+{'eval_loss': '3.416', 'eval_runtime': '0.1153', 'eval_samples_per_second': '1180', 'eval_steps_per_second': '147.5', 'epoch': '0.44'}
+{'loss': '3.259', 'grad_norm': '0.3486', 'learning_rate': '1.1e-05', 'epoch': '0.46'}
+{'eval_loss': '3.415', 'eval_runtime': '0.1227', 'eval_samples_per_second': '1108', 'eval_steps_per_second': '138.6', 'epoch': '0.46'}
+{'loss': '3.224', 'grad_norm': '0.3512', 'learning_rate': '1.06e-05', 'epoch': '0.48'}
+{'eval_loss': '3.414', 'eval_runtime': '0.1149', 'eval_samples_per_second': '1184', 'eval_steps_per_second': '147.9', 'epoch': '0.48'}
+{'loss': '3.228', 'grad_norm': '0.3548', 'learning_rate': '1.02e-05', 'epoch': '0.5'}
+{'eval_loss': '3.413', 'eval_runtime': '0.1662', 'eval_samples_per_second': '818.3', 'eval_steps_per_second': '102.3', 'epoch': '0.5'}
+{'loss': '3.225', 'grad_norm': '0.3622', 'learning_rate': '9.8e-06', 'epoch': '0.52'}
+{'eval_loss': '3.412', 'eval_runtime': '0.1595', 'eval_samples_per_second': '852.5', 'eval_steps_per_second': '106.6', 'epoch': '0.52'}
+{'loss': '3.214', 'grad_norm': '0.352', 'learning_rate': '9.4e-06', 'epoch': '0.54'}
+{'eval_loss': '3.412', 'eval_runtime': '0.1602', 'eval_samples_per_second': '848.8', 'eval_steps_per_second': '106.1', 'epoch': '0.54'}
+{'loss': '3.192', 'grad_norm': '0.3465', 'learning_rate': '9e-06', 'epoch': '0.56'}
+{'eval_loss': '3.412', 'eval_runtime': '0.1644', 'eval_samples_per_second': '827.4', 'eval_steps_per_second': '103.4', 'epoch': '0.56'}
+{'loss': '3.192', 'grad_norm': '0.3488', 'learning_rate': '8.6e-06', 'epoch': '0.58'}
+{'eval_loss': '3.412', 'eval_runtime': '0.2043', 'eval_samples_per_second': '665.6', 'eval_steps_per_second': '83.19', 'epoch': '0.58'}
+{'loss': '3.177', 'grad_norm': '0.3462', 'learning_rate': '8.2e-06', 'epoch': '0.6'}
+{'eval_loss': '3.412', 'eval_runtime': '0.1579', 'eval_samples_per_second': '861.5', 'eval_steps_per_second': '107.7', 'epoch': '0.6'}
+{'loss': '3.172', 'grad_norm': '0.3577', 'learning_rate': '7.8e-06', 'epoch': '0.62'}
+{'eval_loss': '3.411', 'eval_runtime': '0.1691', 'eval_samples_per_second': '804.1', 'eval_steps_per_second': '100.5', 'epoch': '0.62'}
+{'loss': '3.151', 'grad_norm': '0.3603', 'learning_rate': '7.4e-06', 'epoch': '0.64'}
+{'eval_loss': '3.411', 'eval_runtime': '0.1622', 'eval_samples_per_second': '838.3', 'eval_steps_per_second': '104.8', 'epoch': '0.64'}
+{'loss': '3.143', 'grad_norm': '0.3497', 'learning_rate': '7e-06', 'epoch': '0.66'}
+{'eval_loss': '3.411', 'eval_runtime': '0.166', 'eval_samples_per_second': '819.4', 'eval_steps_per_second': '102.4', 'epoch': '0.66'}
+{'loss': '3.134', 'grad_norm': '0.3628', 'learning_rate': '6.6e-06', 'epoch': '0.68'}
+{'eval_loss': '3.412', 'eval_runtime': '0.1721', 'eval_samples_per_second': '790.2', 'eval_steps_per_second': '98.78', 'epoch': '0.68'}
+{'loss': '3.124', 'grad_norm': '0.3544', 'learning_rate': '6.2e-06', 'epoch': '0.7'}
+{'eval_loss': '3.412', 'eval_runtime': '0.1641', 'eval_samples_per_second': '828.9', 'eval_steps_per_second': '103.6', 'epoch': '0.7'}
+{'loss': '3.124', 'grad_norm': '0.3545', 'learning_rate': '5.8e-06', 'epoch': '0.72'}
+{'eval_loss': '3.412', 'eval_runtime': '0.1575', 'eval_samples_per_second': '863.4', 'eval_steps_per_second': '107.9', 'epoch': '0.72'}
+{'loss': '3.115', 'grad_norm': '0.362', 'learning_rate': '5.4e-06', 'epoch': '0.74'}
+{'eval_loss': '3.412', 'eval_runtime': '0.1578', 'eval_samples_per_second': '861.7', 'eval_steps_per_second': '107.7', 'epoch': '0.74'}
+{'loss': '3.094', 'grad_norm': '0.3654', 'learning_rate': '5e-06', 'epoch': '0.76'}
+{'eval_loss': '3.412', 'eval_runtime': '0.1582', 'eval_samples_per_second': '859.8', 'eval_steps_per_second': '107.5', 'epoch': '0.76'}
+{'loss': '3.094', 'grad_norm': '0.3606', 'learning_rate': '4.6e-06', 'epoch': '0.78'}
+{'eval_loss': '3.413', 'eval_runtime': '0.1581', 'eval_samples_per_second': '860.1', 'eval_steps_per_second': '107.5', 'epoch': '0.78'}
+{'loss': '3.08', 'grad_norm': '0.3578', 'learning_rate': '4.2e-06', 'epoch': '0.8'}
+{'eval_loss': '3.413', 'eval_runtime': '0.1592', 'eval_samples_per_second': '854.3', 'eval_steps_per_second': '106.8', 'epoch': '0.8'}
+{'loss': '3.089', 'grad_norm': '0.354', 'learning_rate': '3.8e-06', 'epoch': '0.82'}
+{'eval_loss': '3.414', 'eval_runtime': '0.1597', 'eval_samples_per_second': '851.8', 'eval_steps_per_second': '106.5', 'epoch': '0.82'}
+{'loss': '3.083', 'grad_norm': '0.3616', 'learning_rate': '3.4e-06', 'epoch': '0.84'}
+{'eval_loss': '3.414', 'eval_runtime': '0.1586', 'eval_samples_per_second': '857.8', 'eval_steps_per_second': '107.2', 'epoch': '0.84'}
+{'loss': '3.073', 'grad_norm': '0.3635', 'learning_rate': '3e-06', 'epoch': '0.86'}
+{'eval_loss': '3.414', 'eval_runtime': '0.1585', 'eval_samples_per_second': '858', 'eval_steps_per_second': '107.3', 'epoch': '0.86'}
+{'loss': '3.083', 'grad_norm': '0.3559', 'learning_rate': '2.6e-06', 'epoch': '0.88'}
+{'eval_loss': '3.415', 'eval_runtime': '0.16', 'eval_samples_per_second': '850.1', 'eval_steps_per_second': '106.3', 'epoch': '0.88'}
+{'loss': '3.068', 'grad_norm': '0.3584', 'learning_rate': '2.2e-06', 'epoch': '0.9'}
+{'eval_loss': '3.415', 'eval_runtime': '0.1584', 'eval_samples_per_second': '858.3', 'eval_steps_per_second': '107.3', 'epoch': '0.9'}
+{'loss': '3.08', 'grad_norm': '0.3602', 'learning_rate': '1.8e-06', 'epoch': '0.92'}
+{'eval_loss': '3.416', 'eval_runtime': '0.1579', 'eval_samples_per_second': '861.4', 'eval_steps_per_second': '107.7', 'epoch': '0.92'}
+{'loss': '3.053', 'grad_norm': '0.3608', 'learning_rate': '1.4e-06', 'epoch': '0.94'}
+{'eval_loss': '3.416', 'eval_runtime': '0.1595', 'eval_samples_per_second': '852.6', 'eval_steps_per_second': '106.6', 'epoch': '0.94'}
+{'loss': '3.09', 'grad_norm': '0.3649', 'learning_rate': '1e-06', 'epoch': '0.96'}
+{'eval_loss': '3.416', 'eval_runtime': '0.1595', 'eval_samples_per_second': '852.8', 'eval_steps_per_second': '106.6', 'epoch': '0.96'}
+{'loss': '3.056', 'grad_norm': '0.3681', 'learning_rate': '6e-07', 'epoch': '0.98'}
+{'eval_loss': '3.416', 'eval_runtime': '0.1564', 'eval_samples_per_second': '869.5', 'eval_steps_per_second': '108.7', 'epoch': '0.98'}
+{'loss': '3.058', 'grad_norm': '0.3639', 'learning_rate': '2e-07', 'epoch': '1'}
+{'eval_loss': '3.416', 'eval_runtime': '0.1566', 'eval_samples_per_second': '868.4', 'eval_steps_per_second': '108.5', 'epoch': '1'}
+{'train_runtime': '165.3', 'train_samples_per_second': '309.7', 'train_steps_per_second': '0.605', 'train_loss': '3.297', 'epoch': '1'}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.95it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.95it/s]
+[zhuziqing] evaluation loss 3.627 -> 3.416 (perplexity 30.45)

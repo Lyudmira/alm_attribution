@@ -1,0 +1,494 @@
+{
+ "config": {
+  "normalize": "zh",
+  "strip_markdown": true,
+  "max_words_per_work": 70000,
+  "max_words_per_author": 70000,
+  "chapter_tolerance": 0.02,
+  "folds": 3,
+  "base_model": "uer/gpt2-chinese-cluecorpussmall",
+  "epochs": 100,
+  "total_updates": 100,
+  "block_size": 128,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "batch_size": 8,
+  "gradient_accumulation_steps": 64,
+  "eval_fraction": 0.2,
+  "seed": 0,
+  "windows": [
+   128,
+   1024
+  ],
+  "max_eval_tokens": 40000
+ },
+ "folds": {
+  "en_cather_alexanders_bridge": 1,
+  "en_hemingway_torrents_of_spring": 2,
+  "en_james_covering_end": 3,
+  "en_twain_extraordinary_twins": 1,
+  "en_wharton_touchstone": 2,
+  "zh_laoshe_wenboshi": 3,
+  "zh_luxun_jiwaijishiyi_zawen": 1,
+  "zh_luyin_xiangyajiezhi": 2,
+  "zh_xudishan_yuguan": 3,
+  "zh_yudafu_miyang": 1,
+  "zh_zhuziqing_ouyou_lundun": 2
+ },
+ "jobs": [
+  {
+   "job": "claude~fold1",
+   "author": "claude",
+   "fold": 1,
+   "words": 70081,
+   "works": {
+    "en_hemingway_torrents_of_spring.out.txt": 10147,
+    "en_james_covering_end.out.txt": 10043,
+    "en_wharton_touchstone.out.txt": 10115,
+    "zh_laoshe_wenboshi.rt.txt": 10063,
+    "zh_luyin_xiangyajiezhi.rt.txt": 9322,
+    "zh_xudishan_yuguan.rt.txt": 10361,
+    "zh_zhuziqing_ouyou_lundun.rt.txt": 10030
+   }
+  },
+  {
+   "job": "claude~fold2",
+   "author": "claude",
+   "fold": 2,
+   "words": 70328,
+   "works": {
+    "en_cather_alexanders_bridge.out.txt": 10119,
+    "en_james_covering_end.out.txt": 9956,
+    "en_twain_extraordinary_twins.out.txt": 10256,
+    "zh_laoshe_wenboshi.rt.txt": 9954,
+    "zh_luxun_jiwaijishiyi_zawen.rt.txt": 9609,
+    "zh_xudishan_yuguan.rt.txt": 10361,
+    "zh_yudafu_miyang.rt.txt": 10073
+   }
+  },
+  {
+   "job": "claude~fold3",
+   "author": "claude",
+   "fold": 3,
+   "words": 70215,
+   "works": {
+    "en_cather_alexanders_bridge.out.txt": 8992,
+    "en_hemingway_torrents_of_spring.out.txt": 8960,
+    "en_twain_extraordinary_twins.out.txt": 9021,
+    "en_wharton_touchstone.out.txt": 8811,
+    "zh_luxun_jiwaijishiyi_zawen.rt.txt": 8699,
+    "zh_luyin_xiangyajiezhi.rt.txt": 8398,
+    "zh_yudafu_miyang.rt.txt": 8774,
+    "zh_zhuziqing_ouyou_lundun.rt.txt": 8560
+   }
+  },
+  {
+   "job": "laoshe",
+   "author": "laoshe",
+   "fold": null,
+   "words": 70597,
+   "works": {
+    "老張的哲學.txt": 23543,
+    "茶館.txt": 23876,
+    "駱駝祥子.txt": 23178
+   }
+  },
+  {
+   "job": "luxun",
+   "author": "luxun",
+   "fold": null,
+   "words": 70235,
+   "works": {
+    "吶喊.txt": 11517,
+    "彷徨.txt": 11519,
+    "故事新編.txt": 11773,
+    "朝花夕拾.txt": 11840,
+    "熱風.txt": 11668,
+    "野草.txt": 11918
+   }
+  },
+  {
+   "job": "luyin",
+   "author": "luyin",
+   "fold": null,
+   "words": 69554,
+   "works": {
+    "一个著作家.txt": 4029,
+    "丽石的日记.txt": 5468,
+    "云萝姑娘.txt": 4799,
+    "或人的悲哀.txt": 7757,
+    "曼丽.txt": 5355,
+    "海濱故人.txt": 29108,
+    "灵魂可以卖么.txt": 4429,
+    "異國秋思.txt": 1759,
+    "胜利以后.txt": 6850
+   }
+  },
+  {
+   "job": "xudishan",
+   "author": "xudishan",
+   "fold": null,
+   "words": 70263,
+   "works": {
+    "命命鳥.txt": 7054,
+    "商人婦.txt": 7044,
+    "慕.txt": 1434,
+    "换巢鸾凤.txt": 6535,
+    "无法投递之邮件.txt": 7430,
+    "春桃.txt": 6649,
+    "枯杨生花.txt": 7082,
+    "海世間.txt": 1073,
+    "海角底孤星.txt": 2210,
+    "缀网劳蛛.txt": 6574,
+    "落花生.txt": 481,
+    "读《芝兰与茉莉》因而想及我的祖母.txt": 6831,
+    "醍醐天女.txt": 2902,
+    "黄昏后.txt": 6964
+   }
+  },
+  {
+   "job": "yudafu",
+   "author": "yudafu",
+   "fold": null,
+   "words": 70174,
+   "works": {
+    "南遷.txt": 8502,
+    "懷鄉病者.txt": 2588,
+    "春風沉醉的晚上.txt": 7159,
+    "沉淪.txt": 8950,
+    "空虛.txt": 9482,
+    "茫茫夜.txt": 9186,
+    "薄奠.txt": 6120,
+    "過去.txt": 8642,
+    "銀灰色的死.txt": 6858,
+    "雪夜.txt": 2687
+   }
+  },
+  {
+   "job": "zhuziqing",
+   "author": "zhuziqing",
+   "fold": null,
+   "words": 70788,
+   "works": {
+    "你我.txt": 32310,
+    "匆匆.txt": 542,
+    "槳聲燈影裏的秦淮河.txt": 4935,
+    "背影.txt": 33001
+   }
+  }
+ ],
+ "evals": [
+  {
+   "eval_file": "000_en_cather_alexanders_bridge.out.txt",
+   "test_file": "claude/en_cather_alexanders_bridge.out.txt",
+   "label": "claude",
+   "work": "en_cather_alexanders_bridge",
+   "fold": 1,
+   "words": 40888
+  },
+  {
+   "eval_file": "001_en_hemingway_torrents_of_spring.out.txt",
+   "test_file": "claude/en_hemingway_torrents_of_spring.out.txt",
+   "label": "claude",
+   "work": "en_hemingway_torrents_of_spring",
+   "fold": 2,
+   "words": 32280
+  },
+  {
+   "eval_file": "002_en_james_covering_end.out.txt",
+   "test_file": "claude/en_james_covering_end.out.txt",
+   "label": "claude",
+   "work": "en_james_covering_end",
+   "fold": 3,
+   "words": 56231
+  },
+  {
+   "eval_file": "003_en_twain_extraordinary_twins.out.txt",
+   "test_file": "claude/en_twain_extraordinary_twins.out.txt",
+   "label": "claude",
+   "work": "en_twain_extraordinary_twins",
+   "fold": 1,
+   "words": 31573
+  },
+  {
+   "eval_file": "004_en_wharton_touchstone.out.txt",
+   "test_file": "claude/en_wharton_touchstone.out.txt",
+   "label": "claude",
+   "work": "en_wharton_touchstone",
+   "fold": 2,
+   "words": 43156
+  },
+  {
+   "eval_file": "005_zh_laoshe_wenboshi.rt.txt",
+   "test_file": "claude/zh_laoshe_wenboshi.rt.txt",
+   "label": "claude",
+   "work": "zh_laoshe_wenboshi",
+   "fold": 3,
+   "words": 56524
+  },
+  {
+   "eval_file": "006_zh_luxun_jiwaijishiyi_zawen.rt.txt",
+   "test_file": "claude/zh_luxun_jiwaijishiyi_zawen.rt.txt",
+   "label": "claude",
+   "work": "zh_luxun_jiwaijishiyi_zawen",
+   "fold": 1,
+   "words": 58019
+  },
+  {
+   "eval_file": "007_zh_luyin_xiangyajiezhi.rt.txt",
+   "test_file": "claude/zh_luyin_xiangyajiezhi.rt.txt",
+   "label": "claude",
+   "work": "zh_luyin_xiangyajiezhi",
+   "fold": 2,
+   "words": 84051
+  },
+  {
+   "eval_file": "008_zh_xudishan_yuguan.rt.txt",
+   "test_file": "claude/zh_xudishan_yuguan.rt.txt",
+   "label": "claude",
+   "work": "zh_xudishan_yuguan",
+   "fold": 3,
+   "words": 32229
+  },
+  {
+   "eval_file": "009_zh_yudafu_miyang.rt.txt",
+   "test_file": "claude/zh_yudafu_miyang.rt.txt",
+   "label": "claude",
+   "work": "zh_yudafu_miyang",
+   "fold": 1,
+   "words": 46326
+  },
+  {
+   "eval_file": "010_zh_zhuziqing_ouyou_lundun.rt.txt",
+   "test_file": "claude/zh_zhuziqing_ouyou_lundun.rt.txt",
+   "label": "claude",
+   "work": "zh_zhuziqing_ouyou_lundun",
+   "fold": 2,
+   "words": 73462
+  },
+  {
+   "eval_file": "011_zh_laoshe_wenboshi.txt",
+   "test_file": "laoshe/zh_laoshe_wenboshi.txt",
+   "label": "laoshe",
+   "work": "zh_laoshe_wenboshi",
+   "fold": 3,
+   "words": 55613
+  },
+  {
+   "eval_file": "012_zh_luxun_jiwaijishiyi_zawen.txt",
+   "test_file": "luxun/zh_luxun_jiwaijishiyi_zawen.txt",
+   "label": "luxun",
+   "work": "zh_luxun_jiwaijishiyi_zawen",
+   "fold": 1,
+   "words": 51939
+  },
+  {
+   "eval_file": "013_zh_luyin_xiangyajiezhi.txt",
+   "test_file": "luyin/zh_luyin_xiangyajiezhi.txt",
+   "label": "luyin",
+   "work": "zh_luyin_xiangyajiezhi",
+   "fold": 2,
+   "words": 85541
+  },
+  {
+   "eval_file": "014_en_cather_alexanders_bridge.out.txt",
+   "test_file": "minimax/en_cather_alexanders_bridge.out.txt",
+   "label": "minimax",
+   "work": "en_cather_alexanders_bridge",
+   "fold": 1,
+   "words": 42086
+  },
+  {
+   "eval_file": "015_en_hemingway_torrents_of_spring.out.txt",
+   "test_file": "minimax/en_hemingway_torrents_of_spring.out.txt",
+   "label": "minimax",
+   "work": "en_hemingway_torrents_of_spring",
+   "fold": 2,
+   "words": 32293
+  },
+  {
+   "eval_file": "016_en_james_covering_end.out.txt",
+   "test_file": "minimax/en_james_covering_end.out.txt",
+   "label": "minimax",
+   "work": "en_james_covering_end",
+   "fold": 3,
+   "words": 54175
+  },
+  {
+   "eval_file": "017_en_twain_extraordinary_twins.out.txt",
+   "test_file": "minimax/en_twain_extraordinary_twins.out.txt",
+   "label": "minimax",
+   "work": "en_twain_extraordinary_twins",
+   "fold": 1,
+   "words": 31346
+  },
+  {
+   "eval_file": "018_en_wharton_touchstone.out.txt",
+   "test_file": "minimax/en_wharton_touchstone.out.txt",
+   "label": "minimax",
+   "work": "en_wharton_touchstone",
+   "fold": 2,
+   "words": 43564
+  },
+  {
+   "eval_file": "019_zh_laoshe_wenboshi.rt.txt",
+   "test_file": "minimax/zh_laoshe_wenboshi.rt.txt",
+   "label": "minimax",
+   "work": "zh_laoshe_wenboshi",
+   "fold": 3,
+   "words": 51436
+  },
+  {
+   "eval_file": "020_zh_luxun_jiwaijishiyi_zawen.rt.txt",
+   "test_file": "minimax/zh_luxun_jiwaijishiyi_zawen.rt.txt",
+   "label": "minimax",
+   "work": "zh_luxun_jiwaijishiyi_zawen",
+   "fold": 1,
+   "words": 53491
+  },
+  {
+   "eval_file": "021_zh_luyin_xiangyajiezhi.rt.txt",
+   "test_file": "minimax/zh_luyin_xiangyajiezhi.rt.txt",
+   "label": "minimax",
+   "work": "zh_luyin_xiangyajiezhi",
+   "fold": 2,
+   "words": 81283
+  },
+  {
+   "eval_file": "022_zh_xudishan_yuguan.rt.txt",
+   "test_file": "minimax/zh_xudishan_yuguan.rt.txt",
+   "label": "minimax",
+   "work": "zh_xudishan_yuguan",
+   "fold": 3,
+   "words": 30704
+  },
+  {
+   "eval_file": "023_zh_yudafu_miyang.rt.txt",
+   "test_file": "minimax/zh_yudafu_miyang.rt.txt",
+   "label": "minimax",
+   "work": "zh_yudafu_miyang",
+   "fold": 1,
+   "words": 41070
+  },
+  {
+   "eval_file": "024_zh_zhuziqing_ouyou_lundun.rt.txt",
+   "test_file": "minimax/zh_zhuziqing_ouyou_lundun.rt.txt",
+   "label": "minimax",
+   "work": "zh_zhuziqing_ouyou_lundun",
+   "fold": 2,
+   "words": 64910
+  },
+  {
+   "eval_file": "025_en_cather_alexanders_bridge.out.txt",
+   "test_file": "nemotron/en_cather_alexanders_bridge.out.txt",
+   "label": "nemotron",
+   "work": "en_cather_alexanders_bridge",
+   "fold": 1,
+   "words": 40290
+  },
+  {
+   "eval_file": "026_en_hemingway_torrents_of_spring.out.txt",
+   "test_file": "nemotron/en_hemingway_torrents_of_spring.out.txt",
+   "label": "nemotron",
+   "work": "en_hemingway_torrents_of_spring",
+   "fold": 2,
+   "words": 31967
+  },
+  {
+   "eval_file": "027_en_james_covering_end.out.txt",
+   "test_file": "nemotron/en_james_covering_end.out.txt",
+   "label": "nemotron",
+   "work": "en_james_covering_end",
+   "fold": 3,
+   "words": 54468
+  },
+  {
+   "eval_file": "028_en_twain_extraordinary_twins.out.txt",
+   "test_file": "nemotron/en_twain_extraordinary_twins.out.txt",
+   "label": "nemotron",
+   "work": "en_twain_extraordinary_twins",
+   "fold": 1,
+   "words": 30463
+  },
+  {
+   "eval_file": "029_en_wharton_touchstone.out.txt",
+   "test_file": "nemotron/en_wharton_touchstone.out.txt",
+   "label": "nemotron",
+   "work": "en_wharton_touchstone",
+   "fold": 2,
+   "words": 41542
+  },
+  {
+   "eval_file": "030_zh_laoshe_wenboshi.rt.txt",
+   "test_file": "nemotron/zh_laoshe_wenboshi.rt.txt",
+   "label": "nemotron",
+   "work": "zh_laoshe_wenboshi",
+   "fold": 3,
+   "words": 55006
+  },
+  {
+   "eval_file": "031_zh_luxun_jiwaijishiyi_zawen.rt.txt",
+   "test_file": "nemotron/zh_luxun_jiwaijishiyi_zawen.rt.txt",
+   "label": "nemotron",
+   "work": "zh_luxun_jiwaijishiyi_zawen",
+   "fold": 1,
+   "words": 55334
+  },
+  {
+   "eval_file": "032_zh_luyin_xiangyajiezhi.rt.txt",
+   "test_file": "nemotron/zh_luyin_xiangyajiezhi.rt.txt",
+   "label": "nemotron",
+   "work": "zh_luyin_xiangyajiezhi",
+   "fold": 2,
+   "words": 82872
+  },
+  {
+   "eval_file": "033_zh_xudishan_yuguan.rt.txt",
+   "test_file": "nemotron/zh_xudishan_yuguan.rt.txt",
+   "label": "nemotron",
+   "work": "zh_xudishan_yuguan",
+   "fold": 3,
+   "words": 32182
+  },
+  {
+   "eval_file": "034_zh_yudafu_miyang.rt.txt",
+   "test_file": "nemotron/zh_yudafu_miyang.rt.txt",
+   "label": "nemotron",
+   "work": "zh_yudafu_miyang",
+   "fold": 1,
+   "words": 44541
+  },
+  {
+   "eval_file": "035_zh_zhuziqing_ouyou_lundun.rt.txt",
+   "test_file": "nemotron/zh_zhuziqing_ouyou_lundun.rt.txt",
+   "label": "nemotron",
+   "work": "zh_zhuziqing_ouyou_lundun",
+   "fold": 2,
+   "words": 70756
+  },
+  {
+   "eval_file": "036_zh_xudishan_yuguan.txt",
+   "test_file": "xudishan/zh_xudishan_yuguan.txt",
+   "label": "xudishan",
+   "work": "zh_xudishan_yuguan",
+   "fold": 3,
+   "words": 31856
+  },
+  {
+   "eval_file": "037_zh_yudafu_miyang.txt",
+   "test_file": "yudafu/zh_yudafu_miyang.txt",
+   "label": "yudafu",
+   "work": "zh_yudafu_miyang",
+   "fold": 1,
+   "words": 48714
+  },
+  {
+   "eval_file": "038_zh_zhuziqing_ouyou_lundun.txt",
+   "test_file": "zhuziqing/zh_zhuziqing_ouyou_lundun.txt",
+   "label": "zhuziqing",
+   "work": "zh_zhuziqing_ouyou_lundun",
+   "fold": 2,
+   "words": 66574
+  }
+ ]
+}

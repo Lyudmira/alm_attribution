@@ -1,0 +1,82 @@
+=== window 128 tokens: mean cross-entropy per author (lower = more like that author) ===
+test text                                            claude     laoshe      luxun      luyin   nemotron   xudishan     yudafu  zhuziqing  -> attributed (margin over 2nd)
+claude/en_cather_alexanders_bridge.out.txt            3.655      3.639      3.640      3.741      3.642      3.700      3.817      3.710  -> laoshe (+0.001)  WRONG
+claude/en_hemingway_torrents_of_spring.out.txt        3.663      3.631      3.640      3.732      3.641      3.716      3.831      3.666  -> laoshe (+0.009)  WRONG
+claude/en_james_covering_end.out.txt                  3.916      3.933      3.920      4.025      3.899      4.004      4.117      3.990  -> nemotron (+0.018)  WRONG
+claude/en_twain_extraordinary_twins.out.txt           3.887      3.851      3.842      3.902      3.861      3.917      3.999      3.856  -> luxun (+0.009)  WRONG
+claude/en_wharton_touchstone.out.txt                  3.857      3.878      3.892      3.950      3.825      3.942      4.040      3.928  -> nemotron (+0.031)  WRONG
+claude/zh_laoshe_wenboshi.rt.txt                      3.617      3.467      3.531      3.604      3.657      3.596      3.669      3.580  -> laoshe (+0.064)  WRONG
+claude/zh_luxun_jiwaijishiyi_zawen.rt.txt             3.699      3.614      3.586      3.670      3.698      3.660      3.726      3.626  -> luxun (+0.029)  WRONG
+claude/zh_luyin_xiangyajiezhi.rt.txt                  3.438      3.453      3.394      3.349      3.466      3.390      3.530      3.381  -> luyin (+0.032)  WRONG
+claude/zh_xudishan_yuguan.rt.txt                      3.725      3.579      3.563      3.606      3.770      3.547      3.714      3.641  -> xudishan (+0.016)  WRONG
+claude/zh_yudafu_miyang.rt.txt                        3.546      3.503      3.447      3.491      3.522      3.504      3.503      3.484  -> luxun (+0.037)  WRONG
+claude/zh_zhuziqing_ouyou_lundun.rt.txt               3.508      3.353      3.399      3.434      3.460      3.418      3.490      3.351  -> zhuziqing (+0.002)  WRONG
+laoshe/zh_laoshe_wenboshi.txt                         4.720      4.073      4.297      4.373      4.741      4.377      4.422      4.360  -> laoshe (+0.224)  ok
+luxun/zh_luxun_jiwaijishiyi_zawen.txt                 5.218      4.823      4.648      4.808      5.195      4.826      4.849      4.778  -> luxun (+0.130)  ok
+luyin/zh_luyin_xiangyajiezhi.txt                      4.355      4.067      3.987      3.796      4.386      4.004      4.055      3.990  -> luyin (+0.191)  ok
+nemotron/en_cather_alexanders_bridge.out.txt          3.748      3.717      3.718      3.803      3.661      3.771      3.921      3.787  -> nemotron (+0.056)  ok
+nemotron/en_hemingway_torrents_of_spring.out.txt      3.768      3.709      3.721      3.809      3.713      3.787      3.922      3.758  -> laoshe (+0.005)  WRONG
+nemotron/en_james_covering_end.out.txt                4.151      4.122      4.109      4.207      4.053      4.199      4.340      4.175  -> nemotron (+0.056)  ok
+nemotron/en_twain_extraordinary_twins.out.txt         4.033      4.007      3.993      4.058      3.945      4.068      4.166      4.002  -> nemotron (+0.048)  ok
+nemotron/en_wharton_touchstone.out.txt                4.041      4.036      4.042      4.105      3.945      4.093      4.213      4.087  -> nemotron (+0.092)  ok
+nemotron/zh_laoshe_wenboshi.rt.txt                    3.770      3.607      3.689      3.763      3.725      3.759      3.842      3.699  -> laoshe (+0.081)  WRONG
+nemotron/zh_luxun_jiwaijishiyi_zawen.rt.txt           3.871      3.752      3.727      3.813      3.812      3.796      3.869      3.774  -> luxun (+0.025)  WRONG
+nemotron/zh_luyin_xiangyajiezhi.rt.txt                3.511      3.556      3.467      3.455      3.458      3.488      3.639      3.477  -> luyin (+0.002)  WRONG
+nemotron/zh_xudishan_yuguan.rt.txt                    3.776      3.629      3.662      3.706      3.727      3.627      3.803      3.721  -> xudishan (+0.003)  WRONG
+nemotron/zh_yudafu_miyang.rt.txt                      3.683      3.628      3.592      3.625      3.609      3.630      3.649      3.617  -> luxun (+0.017)  WRONG
+nemotron/zh_zhuziqing_ouyou_lundun.rt.txt             3.596      3.424      3.479      3.514      3.485      3.500      3.583      3.433  -> laoshe (+0.009)  WRONG
+xudishan/zh_xudishan_yuguan.txt                       4.754      4.262      4.255      4.276      4.773      4.115      4.351      4.354  -> xudishan (+0.140)  ok
+yudafu/zh_yudafu_miyang.txt                           4.732      4.312      4.188      4.248      4.762      4.325      3.869      4.253  -> yudafu (+0.319)  ok
+zhuziqing/zh_zhuziqing_ouyou_lundun.txt               4.891      4.398      4.419      4.456      4.843      4.441      4.496      4.302  -> zhuziqing (+0.096)  ok
+
+summary by label:
+  claude                   laoshe: 3, luxun: 3, nemotron: 2, luyin: 1, xudishan: 1, zhuziqing: 1   accuracy 0/11
+  laoshe                   laoshe: 1   accuracy 1/1
+  luxun                    luxun: 1   accuracy 1/1
+  luyin                    luyin: 1   accuracy 1/1
+  nemotron                 nemotron: 4, laoshe: 3, luxun: 2, luyin: 1, xudishan: 1   accuracy 4/11
+  xudishan                 xudishan: 1   accuracy 1/1
+  yudafu                   yudafu: 1   accuracy 1/1
+  zhuziqing                zhuziqing: 1   accuracy 1/1
+
+=== window 1024 tokens: mean cross-entropy per author (lower = more like that author) ===
+test text                                            claude     laoshe      luxun      luyin   nemotron   xudishan     yudafu  zhuziqing  -> attributed (margin over 2nd)
+claude/en_cather_alexanders_bridge.out.txt            3.393      3.386      3.398      3.461      3.405      3.464      3.553      3.443  -> laoshe (+0.007)  WRONG
+claude/en_hemingway_torrents_of_spring.out.txt        3.281      3.255      3.272      3.318      3.248      3.343      3.416      3.273  -> nemotron (+0.007)  WRONG
+claude/en_james_covering_end.out.txt                  3.631      3.662      3.681      3.739      3.642      3.762      3.833      3.707  -> claude (+0.012)  ok
+claude/en_twain_extraordinary_twins.out.txt           3.610      3.599      3.597      3.645      3.613      3.686      3.724      3.609  -> luxun (+0.001)  WRONG
+claude/en_wharton_touchstone.out.txt                  3.588      3.587      3.609      3.650      3.528      3.671      3.737      3.627  -> nemotron (+0.059)  WRONG
+claude/zh_laoshe_wenboshi.rt.txt                      3.299      3.227      3.268      3.311      3.358      3.337      3.372      3.302  -> laoshe (+0.041)  WRONG
+claude/zh_luxun_jiwaijishiyi_zawen.rt.txt             3.435      3.371      3.367      3.420      3.446      3.430      3.461      3.406  -> luxun (+0.003)  WRONG
+claude/zh_luyin_xiangyajiezhi.rt.txt                  3.187      3.188      3.157      3.131      3.191      3.187      3.278      3.145  -> luyin (+0.014)  WRONG
+claude/zh_xudishan_yuguan.rt.txt                      3.317      3.233      3.246      3.287      3.371      3.264      3.354      3.282  -> laoshe (+0.013)  WRONG
+claude/zh_yudafu_miyang.rt.txt                        3.304      3.264      3.238      3.274      3.305      3.307      3.293      3.266  -> luxun (+0.026)  WRONG
+claude/zh_zhuziqing_ouyou_lundun.rt.txt               3.259      3.110      3.156      3.180      3.207      3.202      3.248      3.130  -> laoshe (+0.019)  WRONG
+laoshe/zh_laoshe_wenboshi.txt                         4.259      3.822      4.006      4.046      4.317      4.088      4.088      4.059  -> laoshe (+0.184)  ok
+luxun/zh_luxun_jiwaijishiyi_zawen.txt                 4.697      4.448      4.342      4.459      4.691      4.487      4.475      4.447  -> luxun (+0.105)  ok
+luyin/zh_luyin_xiangyajiezhi.txt                      4.047      3.797      3.757      3.591      4.034      3.802      3.821      3.761  -> luyin (+0.167)  ok
+nemotron/en_cather_alexanders_bridge.out.txt          3.482      3.450      3.465      3.521      3.427      3.531      3.641      3.512  -> nemotron (+0.024)  ok
+nemotron/en_hemingway_torrents_of_spring.out.txt      3.377      3.333      3.345      3.388      3.322      3.415      3.498      3.366  -> nemotron (+0.011)  ok
+nemotron/en_james_covering_end.out.txt                3.829      3.834      3.862      3.912      3.775      3.941      4.024      3.882  -> nemotron (+0.054)  ok
+nemotron/en_twain_extraordinary_twins.out.txt         3.738      3.735      3.733      3.778      3.684      3.813      3.872      3.738  -> nemotron (+0.048)  ok
+nemotron/en_wharton_touchstone.out.txt                3.759      3.727      3.757      3.787      3.644      3.813      3.891      3.772  -> nemotron (+0.082)  ok
+nemotron/zh_laoshe_wenboshi.rt.txt                    3.431      3.358      3.418      3.457      3.427      3.484      3.526      3.425  -> laoshe (+0.060)  WRONG
+nemotron/zh_luxun_jiwaijishiyi_zawen.rt.txt           3.564      3.476      3.479      3.532      3.531      3.534      3.570      3.523  -> laoshe (+0.003)  WRONG
+nemotron/zh_luyin_xiangyajiezhi.rt.txt                3.266      3.284      3.233      3.230      3.190      3.285      3.380      3.234  -> nemotron (+0.040)  ok
+nemotron/zh_xudishan_yuguan.rt.txt                    3.397      3.313      3.342      3.388      3.375      3.350      3.448      3.376  -> laoshe (+0.029)  WRONG
+nemotron/zh_yudafu_miyang.rt.txt                      3.439      3.382      3.372      3.404      3.396      3.440      3.425      3.392  -> luxun (+0.010)  WRONG
+nemotron/zh_zhuziqing_ouyou_lundun.rt.txt             3.335      3.176      3.229      3.247      3.235      3.265      3.324      3.206  -> laoshe (+0.030)  WRONG
+xudishan/zh_xudishan_yuguan.txt                       4.259      3.923      3.942      3.957      4.304      3.857      3.988      3.994  -> xudishan (+0.066)  ok
+yudafu/zh_yudafu_miyang.txt                           4.326      4.002      3.930      3.967      4.362      4.060      3.654      3.971  -> yudafu (+0.276)  ok
+zhuziqing/zh_zhuziqing_ouyou_lundun.txt               4.453      4.086      4.104      4.123      4.398      4.162      4.170      4.022  -> zhuziqing (+0.064)  ok
+
+summary by label:
+  claude                   laoshe: 4, luxun: 3, nemotron: 2, claude: 1, luyin: 1   accuracy 1/11
+  laoshe                   laoshe: 1   accuracy 1/1
+  luxun                    luxun: 1   accuracy 1/1
+  luyin                    luyin: 1   accuracy 1/1
+  nemotron                 nemotron: 6, laoshe: 4, luxun: 1   accuracy 6/11
+  xudishan                 xudishan: 1   accuracy 1/1
+  yudafu                   yudafu: 1   accuracy 1/1
+  zhuziqing                zhuziqing: 1   accuracy 1/1
+

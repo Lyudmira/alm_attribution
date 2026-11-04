@@ -1,0 +1,15 @@
+data: template_a2 with these candidate authors only: cather hemingway james twain wharton
+rebuild: python src/subset.py template_a2 data/a2_t0 cather hemingway james twain wharton && TRAIN_WORKERS=3 bash run.sh data/a2_t0 output/a2_t0
+code: src/ as of commit f92e051 (unchanged through f5509d2)
+run: 2026-11-04 00:42:21 (start) - 2026-11-04 00:44:34 (done), UTC
+models trained in this run: none
+models reused (byte-identical training text and settings; source in models/<job>.log): twain hemingway james wharton cather 
+gpu: NVIDIA GeForce RTX 5090, 580.178.04, 32607 MiB
+accelerate==1.15.0
+numpy==2.4.6
+opencc-python-reimplemented==0.1.7
+pandas==3.1.0
+safetensors==0.8.0
+tokenizers==0.23.3
+torch==2.11.0+cu128
+transformers==5.22.1

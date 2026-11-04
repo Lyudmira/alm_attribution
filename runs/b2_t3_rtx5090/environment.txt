@@ -1,0 +1,15 @@
+data: template_b2 as committed with this record (claude, minimax, nemotron; "total_updates": 100)
+command: TRAIN_WORKERS=6 bash run.sh template_b2 output/template_b2_u100
+code: src/ as of commit f92e051 (unchanged through f5509d2)
+run: 2026-11-04 00:02:09 (start) - 2026-11-04 00:24:45 (done), UTC
+models trained in this run: claude~fold2 claude~fold3 luxun luyin minimax~fold1 minimax~fold2 minimax~fold3 nemotron~fold1 nemotron~fold2 nemotron~fold3 xudishan yudafu zhuziqing 
+models reused (byte-identical training text and settings; source in models/<job>.log): laoshe claude~fold1 
+gpu: NVIDIA GeForce RTX 5090, 580.178.04, 32607 MiB
+accelerate==1.15.0
+numpy==2.4.6
+opencc-python-reimplemented==0.1.7
+pandas==3.1.0
+safetensors==0.8.0
+tokenizers==0.23.3
+torch==2.11.0+cu128
+transformers==5.22.1
