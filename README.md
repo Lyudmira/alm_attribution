@@ -21,7 +21,7 @@ Bundled data folders (public-domain novels and a model's translations of them):
 |---|---|---|---|
 | `template_a1` | 5 novelists, 3 works each; `claude`: English round-trip translations (en→zh→en) of 5 novels | the 5 originals, their round-trips, English translations (zh→en) of 6 Chinese works, 1 further novel | 11 (`"folds": "loo"`) |
 | `template_a2` | same novelists; `claude`, `minimax` (MiniMax M3) and `nemotron` (Nemotron 3.5 Super VL): each model's round-trips plus its zh→en translations | the 5 originals, the three translators' round-trips and zh→en translations, 1 further novel | 14 (`"folds": 3`) |
-| `template_b2` | 6 Chinese authors; `claude` and `nemotron`: each model's Chinese round-trips (zh→en→zh) of 6 works plus Chinese translations (en→zh) of 5 novels; 70,000 characters per author model | the 6 originals, and both translators' round-trips and en→zh translations | 12 (`"folds": 3`, `"normalize": "zh"`, Chinese GPT-2, `"total_updates": 200`) |
+| `template_b2` | 6 Chinese authors; `claude`, `minimax` (MiniMax M3) and `nemotron`: each model's Chinese round-trips (zh→en→zh) of 6 works plus Chinese translations (en→zh) of 5 novels; 70,000 characters per author model | the 6 originals, and the three translators' round-trips and en→zh translations | 15 (`"folds": 3`, `"normalize": "zh"`, Chinese GPT-2, `"total_updates": 100`) |
 
 Each model takes roughly 10 minutes on a laptop RTX 3500 Ada.
 
@@ -87,3 +87,8 @@ text and window: attributed author, runner-up, margin), `scores.csv` (every loss
 | `src/train.py` | train one model per author (and per affected fold) |
 | `src/attribute.py` | score test texts and attribute them |
 | `src/text.py`, `src/common.py` | normalization, heading removal, budgets; configuration and model loading |
+| `src/subset.py` | copy a data folder keeping only some candidate authors (same test texts and config), for experiments that vary the candidates |
+
+`TRAIN_WORKERS=N bash run.sh ...` trains N models at once on one GPU (default 1); small models such as
+`gpt2` leave most of a large GPU idle when trained one at a time. Recorded runs are in `runs/` (see
+`runs/README.md`).

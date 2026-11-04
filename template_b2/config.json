@@ -5,5 +5,5 @@
   "max_words_per_work": 70000,
   "max_words_per_author": 70000,
   "chapter_tolerance": 0.02,
-  "total_updates": 200
+  "total_updates": 100
 }
